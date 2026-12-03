@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acelitas1</title>
+<style>
+  body { margin: 0; min-height: 100vh; overflow-x: hidden; background: #ffc8dd;
+         text-align: center; font-family: Montserrat, Arial, sans-serif; }
+  h1 { color: #590d22; font-size: 24px; margin: 100px 16px 20px; }
+  button { display: block; margin: 8px auto; background: #ffb3c1;
+           border: 3px ridge #ffb3c1; font-family: inherit; font-weight: bold; }
+  p { color: #590d22; font-weight: bold; margin: 16px; }
+  #escolha h1 { margin-top: 60px; }
+  .opcao { font-size: 18px; padding: 10px; width: 260px; }
+  #zap { display: inline-block; background: #25d366; color: #000; padding: 14px 20px;
+         border-radius: 8px; font-weight: bold; text-decoration: none; }
+  input { font-size: 16px; padding: 8px; margin: 4px; }
+  .opcao.marcada { background: #ff8fa3; border-style: inset; }
+  .coracao { position: fixed; top: -40px; pointer-events: none; animation: cair 3s linear forwards; }
+  @keyframes cair { to { transform: translateY(110vh) rotate(360deg); } }
+  [hidden] { display: none !important; }
+  #nao { font-size: 14px; padding: 8px 16px; }
+  #sim { font-size: 20px; padding: 10px 24px; }
+</style>
+</head>
+<body>
+  <div id="pergunta">
+  <h1>Quer namorar comigo?</h1>
+  <button id="nao">Não</button>
+  <button id="sim">Sim</button>
+  </div>
+
+  <div id="escolha" hidden>
+    <h1>Obrigado por dizer sim, meu amor! ❤️</h1>
+    <p>Vamos sair juntos? Escolha uma opção:</p>
+    <button class="opcao">Cinema 🎬</button>
+    <button class="opcao">Jantar romântico 🍝</button>
+    <button class="opcao">Noite de filmes 🍿</button>
+    <p>Quando? 📅</p>
+    <input type="date" id="dia" aria-label="Dia">
+    <input type="time" id="hora" aria-label="Horário">
+    <p id="texto"></p>
+    <a id="zap" target="_blank" rel="noopener" hidden>Confirmar pelo WhatsApp 💌</a>
+  </div>
+
+<script>
+  const nao = document.getElementById("nao");
+  const sim = document.getElementById("sim");
+
+  const frases = ["Tem certeza?", "Pensa bem!", "Olha o Sim ali 👀", "Última chance 🥺"];
+  let fugas = 0, ultima = 0;
+
+  function fugir() {
+    // evita contar a mesma tentativa várias vezes
+    if (Date.now() - ultima > 300) {
+      ultima = Date.now();
+      nao.textContent = frases[fugas % frases.length];
+      fugas++;
+      const n = Math.min(fugas, 8);
+      sim.style.fontSize = (20 + n * 4) + "px";
+      sim.style.padding = (10 + n * 2) + "px " + (24 + n * 4) + "px";
+    }
+    const maxX = window.innerWidth - nao.offsetWidth;
+    const maxY = window.innerHeight - nao.offsetHeight;
+    const s = sim.getBoundingClientRect();
+    let x, y;
+    // sorteia uma posição que não fique em cima do botão Sim
+    do {
+      x = Math.random() * maxX;
+      y = Math.random() * maxY;
+    } while (x < s.right && x + nao.offsetWidth > s.left &&
+             y < s.bottom && y + nao.offsetHeight > s.top);
+    nao.style.position = "fixed";
+    nao.style.margin = "0";
+    nao.style.left = x + "px";
+    nao.style.top = y + "px";
+  }
+
+  // computador: foge quando o mouse chega perto
+  document.addEventListener("mousemove", function (e) {
+    if (!nao.isConnected) return;
+    const r = nao.getBoundingClientRect();
+    if (Math.abs(e.clientX - (r.left + r.width / 2)) < 60 &&
+        Math.abs(e.clientY - (r.top + r.height / 2)) < 50) {
+      fugir();
+    }
+  });
+
+  // celular: foge quando o dedo toca
+  nao.addEventListener("touchstart", function (e) {
+    e.preventDefault();
+    fugir();
+  }, { passive: false });
+
+  // se mesmo assim conseguirem clicar, o botão some
+  nao.addEventListener("click", function () { nao.remove(); });
+
+  function chuva() {
+    for (let i = 0; i < 40; i++) {
+      const c = document.createElement("span");
+      c.className = "coracao";
+      c.textContent = "❤️";
+      c.style.left = Math.random() * 95 + "vw";
+      c.style.fontSize = 16 + Math.random() * 20 + "px";
+      c.style.animationDelay = Math.random() * 1.5 + "s";
+      document.body.appendChild(c);
+      setTimeout(function () { c.remove(); }, 5000);
+    }
+  }
+
+  sim.addEventListener("click", function () {
+    document.getElementById("pergunta").hidden = true;
+    nao.remove();
+    document.getElementById("escolha").hidden = false;
+    chuva();
+  });
+
+  const zap = document.getElementById("zap");
+  const dia = document.getElementById("dia");
+  const hora = document.getElementById("hora");
+  let escolha = "";
+
+  function formatar(d) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") +
+      "-" + String(d.getDate()).padStart(2, "0");
+  }
+  const agora = new Date();
+  dia.min = formatar(agora);
+  dia.max = (agora.getFullYear() + 1) + "-12-31";
+
+  // devolve a mensagem de erro, ou "" se a data e a hora forem válidas
+  function erroData() {
+    if (dia.validity.badInput) return "Essa data não existe 🤔";
+    if (!dia.value || !hora.value) return "Escolha o passeio, o dia e o horário 💕";
+    const [a, m, d] = dia.value.split("-").map(Number);
+    const [h, min] = hora.value.split(":").map(Number);
+    const quando = new Date(a, m - 1, d, h, min);
+    if (formatar(quando) !== dia.value) return "Essa data não existe 🤔";
+    if (dia.value < formatar(new Date())) return "Essa data já passou ⏳";
+    if (dia.value > dia.max) return "Data longe demais, escolha uma mais próxima 😅";
+    if (quando <= new Date()) return "Esse horário já passou ⏰";
+    return "";
+  }
+
+  function atualizar() {
+    const texto = document.getElementById("texto");
+    const erro = erroData();
+    zap.hidden = !escolha || erro !== "";
+    if (zap.hidden) {
+      texto.textContent = erro || "Escolha o passeio, o dia e o horário 💕";
+      return;
+    }
+    const data = dia.value.split("-").reverse().join("/");
+    const resumo = escolha + " em " + data + " às " + hora.value;
+    texto.textContent = "Você escolheu: " + resumo;
+    zap.href = "https://wa.me/5585982110490?text=" +
+      encodeURIComponent("Sua amada disse SIM e escolheu a seguinte opção: " + resumo);
+  }
+
+  document.querySelectorAll(".opcao").forEach(function (botao) {
+    botao.addEventListener("click", function () {
+      document.querySelectorAll(".opcao").forEach(function (o) { o.classList.remove("marcada"); });
+      botao.classList.add("marcada");
+      escolha = botao.textContent;
+      atualizar();
+    });
+  });
+  // confere de novo no momento do clique
+  zap.addEventListener("click", function (e) {
+    if (erroData()) { e.preventDefault(); atualizar(); }
+  });
+  dia.addEventListener("input", atualizar);
+  hora.addEventListener("input", atualizar);
+</script>
+</body>
+</html>
