@@ -1,177 +1,370 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Acelitas1</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Quer namorar comigo? 💛</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
-  body { margin: 0; min-height: 100vh; overflow-x: hidden; background: #ffc8dd;
-         text-align: center; font-family: Montserrat, Arial, sans-serif; }
-  h1 { color: #590d22; font-size: 24px; margin: 100px 16px 20px; }
-  button { display: block; margin: 8px auto; background: #ffb3c1;
-           border: 3px ridge #ffb3c1; font-family: inherit; font-weight: bold; }
-  p { color: #590d22; font-weight: bold; margin: 16px; }
-  #escolha h1 { margin-top: 60px; }
-  .opcao { font-size: 18px; padding: 10px; width: 260px; }
-  #zap { display: inline-block; background: #25d366; color: #000; padding: 14px 20px;
-         border-radius: 8px; font-weight: bold; text-decoration: none; }
-  input { font-size: 16px; padding: 8px; margin: 4px; }
-  .opcao.marcada { background: #ff8fa3; border-style: inset; }
-  .coracao { position: fixed; top: -40px; pointer-events: none; animation: cair 3s linear forwards; }
-  @keyframes cair { to { transform: translateY(110vh) rotate(360deg); } }
-  [hidden] { display: none !important; }
-  #nao { font-size: 14px; padding: 8px 16px; }
-  #sim { font-size: 20px; padding: 10px 24px; }
+  :root{
+    --bg:#171210; --card:#231c19; --elev:#2e2521; --border:#3f332e;
+    --text:#faf5f0; --muted:#b8a99e; --accent:#f59e0b; --accent-fg:#171210;
+    --danger:#f87171;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+    background:radial-gradient(circle at 50% 0%,rgba(245,158,11,.14),transparent 65%),var(--bg);
+    color:var(--text);min-height:100vh;display:flex;flex-direction:column;
+    justify-content:space-between;align-items:center;padding:1.25rem;
+    overflow-x:hidden;user-select:none;-webkit-user-select:none;
+  }
+  #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+  .top-bar{font-size:.75rem;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.75rem;text-align:center}
+  .card{
+    width:100%;max-width:430px;background:var(--card);border:1px solid var(--border);
+    border-radius:1.35rem;padding:1.6rem;box-shadow:0 24px 48px rgba(0,0,0,.45);
+    position:relative;z-index:10;animation:pop .45s ease forwards;
+  }
+  .hidden{display:none}
+  @keyframes pop{from{opacity:0;transform:scale(.92) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+  .icon{
+    width:3.4rem;height:3.4rem;margin:0 auto .75rem;border-radius:1rem;background:var(--elev);
+    border:1px solid var(--border);display:flex;align-items:center;justify-content:center;
+    font-size:1.8rem;animation:float 3.8s ease-in-out infinite;
+  }
+  h1{font-size:1.45rem;font-weight:800;text-align:center;margin-bottom:.5rem;line-height:1.25}
+  .sub{text-align:center;color:var(--muted);font-size:.88rem;line-height:1.55;margin-bottom:1.15rem}
+  .dodge-msg{text-align:center;font-size:.8rem;color:var(--muted);min-height:1.3rem;margin-bottom:.85rem;font-weight:500}
+  .arena{display:flex;align-items:center;justify-content:center;gap:.7rem;min-height:3.6rem;position:relative}
+  .btn-yes{
+    background:var(--accent);color:var(--accent-fg);border:none;padding:.9rem 1.4rem;border-radius:.85rem;
+    font-family:inherit;font-size:.92rem;font-weight:800;cursor:pointer;
+    box-shadow:0 8px 20px rgba(245,158,11,.28);transition:transform .2s;z-index:10;
+  }
+  .btn-yes:active{transform:scale(.97)}
+  .btn-no{
+    background:var(--elev);color:var(--muted);border:1px solid var(--border);padding:.9rem 1rem;border-radius:.85rem;
+    font-family:inherit;font-size:.86rem;font-weight:600;cursor:pointer;
+    transition:transform .22s cubic-bezier(.34,1.56,.64,1);touch-action:none;z-index:20;
+  }
+  .eyebrow{text-align:center;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:700;margin-bottom:.3rem}
+  .list-head{display:flex;justify-content:space-between;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:1rem 0 .55rem}
+  .options{display:flex;flex-direction:column;gap:.5rem}
+  .option{
+    display:flex;align-items:center;gap:.7rem;padding:.85rem .9rem;border-radius:.9rem;background:var(--elev);
+    border:1px solid var(--border);font-size:.9rem;font-weight:600;cursor:pointer;text-align:left;
+    color:var(--text);font-family:inherit;width:100%;transition:border-color .15s,background .15s;
+  }
+  .option .emoji{font-size:1.35rem}
+  .option small{display:block;color:var(--muted);font-weight:500;font-size:.76rem;margin-top:.1rem}
+  .option.selected{border-color:var(--accent);background:rgba(245,158,11,.1)}
+  .field{margin-top:.9rem}
+  .field label{display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:.4rem}
+  .field input{
+    width:100%;padding:.8rem .9rem;border-radius:.85rem;background:var(--elev);border:1px solid var(--border);
+    color:var(--text);font-family:inherit;font-size:.95rem;color-scheme:dark;outline:none;
+  }
+  .field input:focus{border-color:var(--accent)}
+  .error{display:none;margin-top:.85rem;padding:.75rem .9rem;border-radius:.85rem;border:1px solid rgba(248,113,113,.45);
+    background:rgba(248,113,113,.1);color:#fecaca;font-size:.82rem;line-height:1.45;text-align:center}
+  .divider{border-bottom:2px dashed var(--border);margin:1.1rem -1.6rem}
+  .row{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.85rem}
+  .row:last-child{border-bottom:none}
+  .row span{color:var(--muted)}
+  .terms{margin-top:1rem;padding:.95rem;border-radius:.85rem;background:var(--elev);border:1px solid var(--border);font-size:.78rem;line-height:1.55}
+  .terms-title{font-weight:700;color:var(--accent);margin-bottom:.45rem}
+  .terms ul{list-style:none;color:var(--muted);display:flex;flex-direction:column;gap:.4rem}
+  .terms strong{color:var(--text)}
+  .stamp{margin-top:.9rem;padding:.8rem;border-radius:.85rem;border:1px dashed var(--accent);background:rgba(245,158,11,.08);
+    text-align:center;font-size:.8rem;line-height:1.45}
+  .btn-whats{
+    display:block;width:100%;margin-top:1.1rem;background:#22c55e;color:#052e16;border:none;padding:.95rem 1.2rem;
+    border-radius:.85rem;font-family:inherit;font-size:.92rem;font-weight:800;cursor:pointer;text-align:center;
+    text-decoration:none;box-shadow:0 8px 20px rgba(34,197,94,.25);transition:transform .15s;
+  }
+  .btn-whats:active{transform:scale(.98)}
+  .btn-back{display:block;width:100%;background:none;border:none;color:var(--muted);font-family:inherit;font-size:.78rem;margin-top:.8rem;cursor:pointer}
+  footer{font-size:.74rem;color:var(--muted);margin-top:1rem;text-align:center}
 </style>
 </head>
 <body>
-  <div id="pergunta">
+<canvas id="confetti"></canvas>
+<header class="top-bar">💌 Pergunta oficial • Resposta única ✨</header>
+
+<!-- Tela 1: a pergunta -->
+<main id="step1" class="card">
+  <div class="icon">💛</div>
   <h1>Quer namorar comigo?</h1>
-  <button id="nao">Não</button>
-  <button id="sim">Sim</button>
+  <p class="sub">Pensei bem, ensaiei no espelho e criei coragem. Agora só falta a sua resposta (spoiler: tem um botão bem mais bonito que o outro 😌).</p>
+
+  <p id="msg" class="dodge-msg">Escolhe com o coração 👇</p>
+
+  <div class="arena">
+    <button id="yes" type="button" class="btn-yes">Sim 💛</button>
+    <button id="no" type="button" class="btn-no">Não 🙈</button>
+  </div>
+</main>
+
+<!-- Tela 2: escolha do encontro -->
+<section id="step2" class="card hidden">
+  <div class="icon">🎉</div>
+  <div class="eyebrow">Resposta registrada • Ela disse sim ✨</div>
+  <h1>É oficial então! 😊🎉</h1>
+  <p class="sub" style="margin-bottom:0">Agora escolhe como vai ser o nosso primeiro encontro de namorados:</p>
+
+  <div class="list-head"><span>💛 Escolhe o encontro:</span><span style="color:var(--accent)">3 opções</span></div>
+  <div class="options" id="options">
+    <button type="button" class="option" data-choice="Cinema 🎬"><span class="emoji">🎬</span><span>Cinema<small>Filme, pipoca e mão dada no escuro</small></span></button>
+    <button type="button" class="option" data-choice="Jantar romântico 🍝"><span class="emoji">🍝</span><span>Jantar romântico<small>Comida boa e conversa sem pressa</small></span></button>
+    <button type="button" class="option" data-choice="Noite de filmes 🍿"><span class="emoji">🍿</span><span>Noite de filmes<small>Cobertor, besteiras e maratona</small></span></button>
   </div>
 
-  <div id="escolha" hidden>
-    <h1>Obrigado por dizer sim, meu amor! ❤️</h1>
-    <p>Vamos sair juntos? Escolha uma opção:</p>
-    <button class="opcao">Cinema 🎬</button>
-    <button class="opcao">Jantar romântico 🍝</button>
-    <button class="opcao">Noite de filmes 🍿</button>
-    <p>Quando? 📅</p>
-    <input type="date" id="dia" aria-label="Dia">
-    <input type="time" id="hora" aria-label="Horário">
-    <p id="texto"></p>
-    <a id="zap" target="_blank" rel="noopener" hidden>Confirmar pelo WhatsApp 💌</a>
+  <div class="field">
+    <label for="date">📅 Data do encontro</label>
+    <input id="date" type="date" />
   </div>
+  <div class="field">
+    <label for="time">⏰ Horário</label>
+    <input id="time" type="time" />
+  </div>
+
+  <div id="error" class="error" role="alert"></div>
+
+  <div id="summary" class="hidden">
+    <div class="divider"></div>
+    <div>
+      <div class="row"><span>💛 Encontro</span><strong id="sumChoice">—</strong></div>
+      <div class="row"><span>📅 Data</span><strong id="sumDate">—</strong></div>
+      <div class="row"><span>⏰ Horário</span><strong id="sumTime">—</strong></div>
+      <div class="row"><span>✨ Status</span><strong>Namorando (oficial)</strong></div>
+    </div>
+
+    <div class="terms">
+      <div class="terms-title">📜 Regrinhas Oficiais (Letra Miúda):</div>
+      <ul>
+        <li>• <strong>Cláusula do Sim:</strong> O clique no botão anterior já foi registrado — impossível voltar atrás agora! ✨</li>
+        <li>• <strong>Cláusula do Encontro:</strong> A opção escolhida acima é lei. Trocar só com beijo de compensação. 😌</li>
+        <li>• <strong>Cláusula das Besteiras:</strong> Dividir pipoca, doce ou sobremesa é altamente recomendado pelo Ministério dos Bons Encontros. 🍫</li>
+        <li>• <strong>Validade Oficial:</strong> Este contrato entra em vigor imediatamente e não tem data pra acabar. 💛</li>
+      </ul>
+    </div>
+
+    <div class="stamp">
+      <strong>✨ Falta só confirmar no WhatsApp!</strong><br />
+      <span style="color:var(--muted)">(Aperta o botão verde e a mensagem já vai prontinha 😊)</span>
+    </div>
+  </div>
+
+  <a id="whats" class="btn-whats" href="#" target="_blank" rel="noopener">Confirmar no WhatsApp 💬</a>
+  <button id="back" type="button" class="btn-back">← Voltar pra pergunta</button>
+</section>
+
+<footer>Pergunta oficial • O "não" está temporariamente indisponível 💛</footer>
 
 <script>
-  const nao = document.getElementById("nao");
-  const sim = document.getElementById("sim");
+  var WHATS_NUMBER = '5585982110490';
 
-  const frases = ["Tem certeza?", "Pensa bem!", "Olha o Sim ali 👀", "Última chance 🥺"];
-  let fugas = 0, ultima = 0;
+  var phrases = [
+    'Erro 403: esse botão não está funcionando hoje! 😌',
+    'Opa, escorregou! O botão certo é o amarelinho 👉',
+    'Nem brinca! Já ensaiei esse pedido no espelho 🙈',
+    'Esse botão foi desativado por motivos de força maior 💛',
+    'Multa por tentativa de "não": vai ter que escolher o encontro! 🎬',
+    'Pode clicar no outro sem medo, prometo que vai ser lindo! 😊✨'
+  ];
+  var labels = ['Não 🙈','Será? 👀','Opa, errei! 🏃‍♂️','Bloqueado! 😌','Aqui não! ✨','É sim! 💛'];
 
-  function fugir() {
-    // evita contar a mesma tentativa várias vezes
-    if (Date.now() - ultima > 300) {
-      ultima = Date.now();
-      nao.textContent = frases[fugas % frases.length];
-      fugas++;
-      const n = Math.min(fugas, 8);
-      sim.style.fontSize = (20 + n * 4) + "px";
-      sim.style.padding = (10 + n * 2) + "px " + (24 + n * 4) + "px";
-    }
-    const maxX = window.innerWidth - nao.offsetWidth;
-    const maxY = window.innerHeight - nao.offsetHeight;
-    const s = sim.getBoundingClientRect();
-    let x, y;
-    // sorteia uma posição que não fique em cima do botão Sim
-    do {
-      x = Math.random() * maxX;
-      y = Math.random() * maxY;
-    } while (x < s.right && x + nao.offsetWidth > s.left &&
-             y < s.bottom && y + nao.offsetHeight > s.top);
-    nao.style.position = "fixed";
-    nao.style.margin = "0";
-    nao.style.left = x + "px";
-    nao.style.top = y + "px";
+  var count = 0;
+  var msg = document.getElementById('msg');
+  var yes = document.getElementById('yes');
+  var no = document.getElementById('no');
+  var step1 = document.getElementById('step1');
+  var step2 = document.getElementById('step2');
+  var back = document.getElementById('back');
+  var optionsBox = document.getElementById('options');
+  var dateInput = document.getElementById('date');
+  var timeInput = document.getElementById('time');
+  var errorBox = document.getElementById('error');
+  var summary = document.getElementById('summary');
+  var whats = document.getElementById('whats');
+  var selectedChoice = '';
+
+  function dodge(e) {
+    if (e) e.preventDefault();
+    count++;
+    msg.textContent = phrases[(count - 1) % phrases.length];
+    msg.style.color = 'var(--accent)';
+    no.textContent = labels[Math.min(count, labels.length - 1)];
+    yes.style.transform = 'scale(' + Math.min(1 + count * 0.07, 1.45) + ')';
+    var x = (Math.random() * 2 - 1) * 95;
+    var y = (Math.random() * 2 - 1) * 55;
+    var r = (Math.random() * 16 - 8).toFixed(1);
+    no.style.transform = 'translate(' + x.toFixed(0) + 'px,' + y.toFixed(0) + 'px) rotate(' + r + 'deg)';
   }
+  no.addEventListener('mouseenter', dodge);
+  no.addEventListener('touchstart', dodge, { passive: false });
+  no.addEventListener('click', dodge);
 
-  // computador: foge quando o mouse chega perto
-  document.addEventListener("mousemove", function (e) {
-    if (!nao.isConnected) return;
-    const r = nao.getBoundingClientRect();
-    if (Math.abs(e.clientX - (r.left + r.width / 2)) < 60 &&
-        Math.abs(e.clientY - (r.top + r.height / 2)) < 50) {
-      fugir();
-    }
+  yes.addEventListener('click', function () {
+    step1.classList.add('hidden');
+    step2.classList.remove('hidden');
+    boom();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  // celular: foge quando o dedo toca
-  nao.addEventListener("touchstart", function (e) {
-    e.preventDefault();
-    fugir();
-  }, { passive: false });
-
-  // se mesmo assim conseguirem clicar, o botão some
-  nao.addEventListener("click", function () { nao.remove(); });
-
-  function chuva() {
-    for (let i = 0; i < 40; i++) {
-      const c = document.createElement("span");
-      c.className = "coracao";
-      c.textContent = "❤️";
-      c.style.left = Math.random() * 95 + "vw";
-      c.style.fontSize = 16 + Math.random() * 20 + "px";
-      c.style.animationDelay = Math.random() * 1.5 + "s";
-      document.body.appendChild(c);
-      setTimeout(function () { c.remove(); }, 5000);
-    }
-  }
-
-  sim.addEventListener("click", function () {
-    document.getElementById("pergunta").hidden = true;
-    nao.remove();
-    document.getElementById("escolha").hidden = false;
-    chuva();
+  back.addEventListener('click', function () {
+    step2.classList.add('hidden');
+    step1.classList.remove('hidden');
   });
 
-  const zap = document.getElementById("zap");
-  const dia = document.getElementById("dia");
-  const hora = document.getElementById("hora");
-  let escolha = "";
+  optionsBox.addEventListener('click', function (e) {
+    var btn = e.target.closest('.option');
+    if (!btn) return;
+    var all = optionsBox.querySelectorAll('.option');
+    for (var i = 0; i < all.length; i++) all[i].classList.remove('selected');
+    btn.classList.add('selected');
+    selectedChoice = btn.getAttribute('data-choice');
+    updateSummary();
+  });
 
-  function formatar(d) {
-    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") +
-      "-" + String(d.getDate()).padStart(2, "0");
+  dateInput.addEventListener('change', updateSummary);
+  timeInput.addEventListener('change', updateSummary);
+  dateInput.addEventListener('input', updateSummary);
+  timeInput.addEventListener('input', updateSummary);
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  function showError(text) {
+    errorBox.textContent = text;
+    errorBox.style.display = 'block';
+    summary.classList.add('hidden');
+    whats.href = '#';
   }
-  const agora = new Date();
-  dia.min = formatar(agora);
-  dia.max = (agora.getFullYear() + 1) + "-12-31";
-
-  // devolve a mensagem de erro, ou "" se a data e a hora forem válidas
-  function erroData() {
-    if (dia.validity.badInput) return "Essa data não existe 🤔";
-    if (!dia.value || !hora.value) return "Escolha o passeio, o dia e o horário 💕";
-    const [a, m, d] = dia.value.split("-").map(Number);
-    const [h, min] = hora.value.split(":").map(Number);
-    const quando = new Date(a, m - 1, d, h, min);
-    if (formatar(quando) !== dia.value) return "Essa data não existe 🤔";
-    if (dia.value < formatar(new Date())) return "Essa data já passou ⏳";
-    if (dia.value > dia.max) return "Data longe demais, escolha uma mais próxima 😅";
-    if (quando <= new Date()) return "Esse horário já passou ⏰";
-    return "";
+  function clearError() {
+    errorBox.textContent = '';
+    errorBox.style.display = 'none';
   }
 
-  function atualizar() {
-    const texto = document.getElementById("texto");
-    const erro = erroData();
-    zap.hidden = !escolha || erro !== "";
-    if (zap.hidden) {
-      texto.textContent = erro || "Escolha o passeio, o dia e o horário 💕";
+  function validate() {
+    if (!selectedChoice) return { error: 'Escolhe uma opção de encontro primeiro 💛' };
+    if (!dateInput.value) return { error: 'Escolhe a data do nosso encontro 📅' };
+    if (!timeInput.value) return { error: 'Escolhe o horário do nosso encontro ⏰' };
+
+    var parts = dateInput.value.split('-');
+    var y = parseInt(parts[0], 10), m = parseInt(parts[1], 10), d = parseInt(parts[2], 10);
+    var chosen = new Date(y, m - 1, d);
+    if (isNaN(chosen.getTime()) || chosen.getFullYear() !== y || chosen.getMonth() !== m - 1 || chosen.getDate() !== d) {
+      return { error: 'Essa data não existe no calendário 🙈 Escolhe outra?' };
+    }
+
+    var tparts = timeInput.value.split(':');
+    var hh = parseInt(tparts[0], 10), mm = parseInt(tparts[1], 10);
+    if (isNaN(hh) || isNaN(mm) || hh < 0 || hh > 23 || mm < 0 || mm > 59) {
+      return { error: 'Esse horário não é válido 🙈 Escolhe outro?' };
+    }
+
+    var when = new Date(y, m - 1, d, hh, mm, 0, 0);
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    if (chosen < today) {
+      return { error: 'Essa data já passou 🙈 Escolhe um dia daqui pra frente?' };
+    }
+    if (when <= now) {
+      return { error: 'Esse horário já passou hoje 🙈 Escolhe um horário daqui a pouco ou outro dia?' };
+    }
+
+    return {
+      choice: selectedChoice,
+      dateBR: pad(d) + '/' + pad(m) + '/' + y,
+      timeBR: pad(hh) + ':' + pad(mm)
+    };
+  }
+
+  function updateSummary() {
+    if (!selectedChoice && !dateInput.value && !timeInput.value) {
+      clearError();
+      summary.classList.add('hidden');
+      whats.href = '#';
       return;
     }
-    const data = dia.value.split("-").reverse().join("/");
-    const resumo = escolha + " em " + data + " às " + hora.value;
-    texto.textContent = "Você escolheu: " + resumo;
-    zap.href = "https://wa.me/5585982110490?text=" +
-      encodeURIComponent("Sua amada disse SIM e escolheu a seguinte opção: " + resumo);
+    var v = validate();
+    if (v.error) { showError(v.error); return; }
+    clearError();
+    document.getElementById('sumChoice').textContent = v.choice;
+    document.getElementById('sumDate').textContent = v.dateBR;
+    document.getElementById('sumTime').textContent = v.timeBR;
+    summary.classList.remove('hidden');
+    var text = 'Sua amada disse SIM e escolheu a seguinte opção: ' + v.choice + ' em ' + v.dateBR + ' às ' + v.timeBR;
+    whats.href = 'https://wa.me/' + WHATS_NUMBER + '?text=' + encodeURIComponent(text);
   }
 
-  document.querySelectorAll(".opcao").forEach(function (botao) {
-    botao.addEventListener("click", function () {
-      document.querySelectorAll(".opcao").forEach(function (o) { o.classList.remove("marcada"); });
-      botao.classList.add("marcada");
-      escolha = botao.textContent;
-      atualizar();
+  whats.addEventListener('click', function (e) {
+    var v = validate();
+    if (v.error) {
+      e.preventDefault();
+      showError(v.error);
+      errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+
+  // Confete
+  var canvas = document.getElementById('confetti');
+  var ctx = canvas.getContext('2d');
+  var parts = [];
+  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function boom() {
+    resize();
+    var cols = ['#f59e0b', '#fbbf24', '#fb7185', '#ef4444', '#10b981', '#faf5f0'];
+    parts = [];
+    for (var i = 0; i < 110; i++) {
+      parts.push({
+        x: canvas.width / 2 + (Math.random() - 0.5) * 140,
+        y: canvas.height / 2 - 40,
+        vx: (Math.random() - 0.5) * 15,
+        vy: -Math.random() * 15 - 4,
+        s: Math.random() * 7 + 4,
+        c: cols[i % cols.length],
+        r: Math.random() * 360,
+        vr: (Math.random() - 0.5) * 10,
+        a: 1,
+        heart: i % 7 === 0
+      });
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function tick() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    var alive = false;
+    parts.forEach(function (p) {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.32; p.r += p.vr; p.a -= 0.007;
+      if (p.a > 0 && p.y < canvas.height + 24) {
+        alive = true;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.a);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.r * Math.PI / 180);
+        if (p.heart) {
+          ctx.font = (p.s * 2.2) + 'px serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('💛', 0, 0);
+        } else {
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.65);
+        }
+        ctx.restore();
+      }
     });
-  });
-  // confere de novo no momento do clique
-  zap.addEventListener("click", function (e) {
-    if (erroData()) { e.preventDefault(); atualizar(); }
-  });
-  dia.addEventListener("input", atualizar);
-  hora.addEventListener("input", atualizar);
+    if (alive) requestAnimationFrame(tick);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
 </script>
 </body>
 </html>
