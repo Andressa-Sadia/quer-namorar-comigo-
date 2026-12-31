@@ -62,9 +62,6 @@ footer{font-size:.74rem;color:var(--muted);margin-top:1rem;text-align:center}
 .player-btn{border:none;cursor:pointer;font-family:inherit;font-weight:800}
 #playBtn{width:2.6rem;height:2.6rem;border-radius:50%;background:var(--accent);color:#fff;font-size:1rem;box-shadow:0 8px 18px rgba(225,29,46,.4);flex:0 0 auto}
 #nextBtn{background:var(--elev);color:var(--text);border:1px solid var(--border);border-radius:.65rem;padding:.5rem .65rem;font-size:.72rem;flex:0 0 auto}
-.config-input{width:100%;background:var(--elev);border:1px solid var(--border);border-radius:.85rem;color:var(--text);font-family:inherit;font-size:1rem;padding:.9rem;margin-bottom:.7rem}
-.config-link{width:100%;background:var(--elev);border:1px dashed var(--accent);border-radius:.85rem;color:var(--blue-light);font-family:inherit;font-size:.78rem;padding:.8rem;margin:.7rem 0;word-break:break-all}
-.btn-sec{display:block;width:100%;text-align:center;background:var(--elev);color:var(--text);border:1px solid var(--border);padding:.95rem;border-radius:.9rem;font-family:inherit;font-size:.92rem;font-weight:800;cursor:pointer;margin-top:.6rem;text-decoration:none}
 #ytAudio{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px;top:-9999px}
 .compat{background:var(--elev);border:1px solid var(--border);border-radius:1rem;padding:1rem;margin-bottom:1.15rem;position:sticky;top:.75rem;z-index:20}
 .compat-head{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
@@ -83,7 +80,7 @@ footer{font-size:.74rem;color:var(--muted);margin-top:1rem;text-align:center}
     .chip{display:inline-flex;align-items:center}
     #playBtn{width:3rem;height:3rem}
     #nextBtn{min-height:44px}
-    .btn-yes,.btn-no,.btn-zap,.btn-sec{min-height:48px}
+    .btn-yes,.btn-no,.btn-zap{min-height:48px}
     .fields input{font-size:1rem;min-height:48px;min-width:0}
     .fields label{min-width:0}
     @media(max-width:380px){.card{padding:1.15rem}.fields{grid-template-columns:1fr 1fr;gap:.45rem}}
@@ -93,7 +90,7 @@ footer{font-size:.74rem;color:var(--muted);margin-top:1rem;text-align:center}
 <canvas id="confetti"></canvas>
 <header class="top-bar">❤️ Formulário Oficial de Interesse ✨</header>
 
-<div class="player hidden" id="player" aria-label="Player de música">
+<div class="player" id="player" aria-label="Player de música">
   <div class="player-cover">🎵</div>
   <div class="player-info">
     <div id="trackTitle" class="player-title">Perfect — Ed Sheeran</div>
@@ -104,24 +101,7 @@ footer{font-size:.74rem;color:var(--muted);margin-top:1rem;text-align:center}
 </div>
 <iframe id="ytAudio" title="Áudio" allow="autoplay; encrypted-media" aria-hidden="true" tabindex="-1"></iframe>
 
-<section id="config" class="card hidden">
-  <div class="icon">🔗</div>
-  <div style="text-align:center" class="tag">Antes de enviar</div>
-  <h1>Pra onde vai a confirmação? 💌</h1>
-  <p class="sub">Coloca o <strong>teu WhatsApp</strong> (com DDD). A gente gera um link pronto: quem abrir, responde o formulário e a confirmação cai direto no teu número.</p>
-  <label style="font-size:.7rem;color:var(--muted);font-weight:700;text-transform:uppercase;display:block;margin-bottom:.35rem;">📱 Teu WhatsApp com DDD</label>
-  <input id="meuNumero" class="config-input" type="tel" inputmode="tel" autocomplete="tel" placeholder="(85) 99999-9999" />
-  <p id="configErro" class="erro"></p>
-  <button id="gerarLink" type="button" class="btn-zap">Gerar link pronto 🔗</button>
-  <div id="linkBox" class="hidden">
-    <div id="linkPronto" class="config-link"></div>
-    <button id="copiarLink" type="button" class="btn-zap">Copiar link 📋</button>
-    <a id="abrirPrevia" class="btn-sec" href="#" target="_blank" rel="noopener">Abrir prévia 👀</a>
-    <p class="sub" style="margin-top:.8rem;margin-bottom:0;">É esse link que tu manda pra pessoa. Não manda o link sem o número 😉</p>
-  </div>
-</section>
-
-<main id="step1" class="card hidden">
+<main id="step1" class="card">
   <div class="icon">👀</div>
   <div style="text-align:center" class="tag">Investigação oficial • Sem pressão</div>
   <h1>Oi… posso te conhecer? ✨</h1>
@@ -212,41 +192,7 @@ footer{font-size:.74rem;color:var(--muted);margin-top:1rem;text-align:center}
 <footer>Formulário Oficial de Interesse • O "não" está temporariamente indisponível ❤️</footer>
 
 <script>
-function normalizarNumero(bruto){let d=String(bruto||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(!d)return'';if(d.length===10||d.length===11)d='55'+d;if(d.length<12||d.length>13)return'';return d;}
-const params=new URLSearchParams(location.search);
-const numeroDestino=normalizarNumero(params.get('para')||params.get('numero')||'');
-const configEl=document.getElementById('config');
-if(numeroDestino){
-  document.getElementById('player').classList.remove('hidden');
-  document.getElementById('step1').classList.remove('hidden');
-}else{
-  configEl.classList.remove('hidden');
-  let linkGerado='';
-  const gerar=function(){
-    const n=normalizarNumero(document.getElementById('meuNumero').value);
-    const erroEl=document.getElementById('configErro');
-    if(!n){erroEl.textContent='Confere o número: precisa do DDD + número 📱';return'';}
-    erroEl.textContent='';
-    linkGerado=location.origin+location.pathname+'?para='+n;
-    document.getElementById('linkPronto').textContent=linkGerado;
-    document.getElementById('abrirPrevia').href=linkGerado;
-    document.getElementById('linkBox').classList.remove('hidden');
-    return linkGerado;
-  };
-  document.getElementById('gerarLink').addEventListener('click',gerar);
-  document.getElementById('meuNumero').addEventListener('input',function(){document.getElementById('linkBox').classList.add('hidden');});
-  document.getElementById('copiarLink').addEventListener('click',async function(){
-    const link=linkGerado||gerar();if(!link)return;
-    const btn=document.getElementById('copiarLink');
-    try{await navigator.clipboard.writeText(link);btn.textContent='Link copiado! ✅';}
-    catch(e){
-      const ta=document.createElement('textarea');ta.value=link;document.body.appendChild(ta);ta.select();
-      try{document.execCommand('copy');btn.textContent='Link copiado! ✅';}catch(e2){btn.textContent='Copia o link acima 📋';}
-      ta.remove();
-    }
-    setTimeout(function(){btn.textContent='Copiar link 📋';},2500);
-  });
-}
+const numeroDestino='5585982110490';
 
 // Player só de áudio (sem vídeo visível)
 const tracks=[
@@ -390,7 +336,6 @@ function compatibilidade(){
 function quizCompleto(){return respostas.every(Boolean);}
 
 function problemaAtual(){
-  if(!numeroDestino)return'Falta o número de quem enviou o link 📱';
   if(dia.value&&dia.value<hojeISO())return'Essa data já passou 📅 Escolhe hoje ou um dia depois ❤️';
   if(dia.value===hojeISO()&&hora.value){
     const q=new Date(dia.value+'T'+hora.value);
