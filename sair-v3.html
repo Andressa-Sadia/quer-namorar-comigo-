@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Pedido Oficial — Quer Sair Comigo? ✨ (v3)</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
@@ -120,6 +120,18 @@
     .config-link { width:100%; background:var(--elev); border:1px dashed var(--accent); border-radius:0.85rem; color:var(--blue-light); font-family:inherit; font-size:0.78rem; padding:0.8rem; margin:0.7rem 0; word-break:break-all; }
     .btn-sec { display:block; width:100%; text-align:center; background:var(--elev); color:var(--text); border:1px solid var(--border); padding:0.95rem; border-radius:0.9rem; font-family:inherit; font-size:0.92rem; font-weight:800; cursor:pointer; margin-top:0.6rem; text-decoration:none; }
     #ytAudio { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; left:-9999px; top:-9999px; }
+  
+    /* mobile/WhatsApp */
+    html{-webkit-text-size-adjust:100%}
+    body{min-height:100dvh;padding:max(1rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-right)) max(1rem,env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left))}
+    .chip,.opcao,.item{min-height:44px}
+    .chip{display:inline-flex;align-items:center}
+    #playBtn{width:3rem;height:3rem}
+    #nextBtn{min-height:44px}
+    .btn-yes,.btn-no,.btn-zap,.btn-sec{min-height:48px}
+    .fields input{font-size:1rem;min-height:48px;min-width:0}
+    .fields label{min-width:0}
+    @media(max-width:380px){.card{padding:1.15rem}.fields{grid-template-columns:1fr 1fr;gap:.45rem}}
   </style>
 </head>
 <body>
@@ -373,7 +385,7 @@
       msg.style.color = 'var(--accent)';
       no.textContent = labels[Math.min(count, labels.length - 1)];
       yes.style.transform = `scale(${Math.min(1 + count * 0.05, 1.22)})`;
-      const x = (Math.random() * 2 - 1) * 90;
+      const x = (Math.random() * 2 - 1) * 55;
       const y = (Math.random() * 2 - 1) * 50;
       const r = (Math.random() * 16 - 8).toFixed(1);
       no.style.transform = `translate(${x.toFixed(0)}px, ${y.toFixed(0)}px) rotate(${r}deg)`;
@@ -429,8 +441,8 @@
 
     function linkZap() {
       const data = dia.value.split('-').reverse().join('/');
-      return 'https://wa.me/' + numeroDestino + '?text=' +
-        encodeURIComponent('Ela disse SIM pra sair! Rolê: ' + escolha +  ' | Local: ' + local + ' | Dia: ' + data + ' às ' + hora.value);
+      const texto = 'Ela disse SIM pra sair! ❤️\n\n🎉 Rolê: ' + escolha + '\n📍 Local: ' + local + '\n📅 Dia: ' + data + ' às ' + hora.value + '\n\nÉ oficial então! ✨';
+      return 'https://wa.me/' + numeroDestino + '?text=' + encodeURIComponent(texto);
     }
 
     function atualizar() {

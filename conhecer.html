@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Formulário Oficial de Interesse — Posso Te Conhecer? ✨</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
@@ -75,7 +75,19 @@ footer{font-size:.74rem;color:var(--muted);margin-top:1rem;text-align:center}
 .pergunta{margin-bottom:1.1rem}
 .pergunta .list{margin-bottom:0}
 .veredito{text-align:center}
-</style>
+
+    /* mobile/WhatsApp */
+    html{-webkit-text-size-adjust:100%}
+    body{min-height:100dvh;padding:max(1rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-right)) max(1rem,env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left))}
+    .chip,.opcao,.item{min-height:44px}
+    .chip{display:inline-flex;align-items:center}
+    #playBtn{width:3rem;height:3rem}
+    #nextBtn{min-height:44px}
+    .btn-yes,.btn-no,.btn-zap,.btn-sec{min-height:48px}
+    .fields input{font-size:1rem;min-height:48px;min-width:0}
+    .fields label{min-width:0}
+    @media(max-width:380px){.card{padding:1.15rem}.fields{grid-template-columns:1fr 1fr;gap:.45rem}}
+  </style>
 </head>
 <body>
 <canvas id="confetti"></canvas>
@@ -292,7 +304,7 @@ function dodge(e){
   msg.style.color='var(--accent)';
   no.textContent=labels[Math.min(count,labels.length-1)];
   yes.style.transform='scale('+Math.min(1+count*.05,1.22)+')';
-  const x=(Math.random()*2-1)*90,y=(Math.random()*2-1)*50,r=(Math.random()*16-8).toFixed(1);
+  const x=(Math.random()*2-1)*55,y=(Math.random()*2-1)*50,r=(Math.random()*16-8).toFixed(1);
   no.style.transform='translate('+x.toFixed(0)+'px,'+y.toFixed(0)+'px) rotate('+r+'deg)';
 }
 no.addEventListener('mouseenter',dodge);
