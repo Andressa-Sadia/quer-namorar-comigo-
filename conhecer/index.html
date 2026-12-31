@@ -331,7 +331,7 @@ function compatibilidade(){
   const respondidas=respostas.filter(Boolean);
   if(!respondidas.length)return 0;
   const pontos=respondidas.reduce(function(s,r){return s+r.pontos;},0);
-  return Math.round((pontos/(respondidas.length*20))*100);
+  return Math.round((pontos/(perguntas.length*20))*100);
 }
 function quizCompleto(){return respostas.every(Boolean);}
 
