@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Formulário Oficial de Interesse — Posso Te Conhecer? ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#050b1f;--card:#0b1736;--elev:#122452;--border:#27407c;--text:#eef4ff;--muted:#a9bde0;--accent:#e11d2e;--blue:#3b82f6;--blue-light:#93c5fd}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:radial-gradient(circle at 50% 0%,rgba(37,99,235,.28),transparent 65%),var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:1.25rem;overflow-x:hidden;user-select:none}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.top-bar{font-size:.75rem;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.75rem;text-align:center}
+.card{width:100%;max-width:430px;background:var(--card);border:1px solid var(--border);border-radius:1.35rem;padding:1.6rem;box-shadow:0 24px 48px rgba(0,0,0,.45);position:relative;z-index:10;animation:pop .45s ease forwards}
+.hidden{display:none!important}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+.icon{width:3.4rem;height:3.4rem;margin:0 auto .75rem;border-radius:1rem;background:var(--elev);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.8rem;animation:float 3.8s ease-in-out infinite}
+h1{font-size:1.3rem;font-weight:800;text-align:center;margin-bottom:.5rem}
+.sub{text-align:center;color:var(--muted);font-size:.86rem;line-height:1.5;margin-bottom:1.15rem}
+.tag{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:700}
+.movie-box{background:var(--elev);border:1px solid var(--border);border-radius:1rem;padding:1rem;margin-bottom:1.15rem}
+.movie-head{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:.8rem;border-bottom:1px solid var(--border)}
+.title{font-size:1.15rem;font-weight:800;margin-top:.15rem}
+.badge{font-size:.68rem;font-weight:600;padding:.25rem .5rem;border-radius:.4rem;background:var(--card);border:1px solid var(--border);color:var(--muted);white-space:nowrap}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;padding-top:.8rem;font-size:.8rem}
+.meta-lbl{color:var(--muted);font-size:.7rem}.meta-val{font-weight:700}
+.list-head{display:flex;justify-content:space-between;font-size:.72rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:.55rem}
+.list{display:flex;flex-direction:column;gap:.45rem;margin-bottom:1rem}
+.item{display:flex;align-items:flex-start;gap:.6rem;padding:.6rem .7rem;border-radius:.8rem;background:var(--elev);border:1px solid var(--border);font-size:.78rem;line-height:1.4;cursor:pointer}
+.item input{margin-top:.15rem;accent-color:var(--accent)}
+.dodge-msg{text-align:center;font-size:.78rem;color:var(--muted);min-height:1.25rem;margin-bottom:.75rem;font-weight:500}
+.arena{display:flex;align-items:center;justify-content:center;gap:.7rem;min-height:3.4rem;position:relative}
+.btn-yes{background:var(--accent);color:#fff;border:none;padding:.85rem 1.2rem;border-radius:.85rem;font-family:inherit;font-size:.86rem;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(225,29,46,.38);transition:transform .2s;z-index:10}
+.btn-no{background:var(--elev);color:var(--muted);border:1px solid var(--border);padding:.85rem .9rem;border-radius:.85rem;font-family:inherit;font-size:.82rem;font-weight:600;cursor:pointer;transition:transform .22s cubic-bezier(.34,1.56,.64,1);touch-action:none;z-index:20}
+.divider{border-bottom:2px dashed var(--border);margin:1rem -1.6rem}
+.row{display:flex;justify-content:space-between;gap:1rem;padding:.48rem 0;border-bottom:1px solid var(--border);font-size:.82rem}
+.row:last-child{border-bottom:none}.row strong{text-align:right}
+.terms{margin-top:.9rem;padding:.9rem;border-radius:.85rem;background:var(--elev);border:1px solid var(--border);font-size:.75rem;line-height:1.5}
+.terms-title{font-weight:700;color:var(--accent);margin-bottom:.4rem}
+.terms ul{list-style:none;color:var(--muted);display:flex;flex-direction:column;gap:.38rem}
+.terms strong{color:var(--text)}
+.stamp{margin-top:.85rem;padding:.75rem;border-radius:.85rem;border:1px dashed var(--accent);background:rgba(225,29,46,.10);text-align:center;font-size:.78rem;line-height:1.4}
+.btn-back{display:block;width:100%;background:none;border:none;color:var(--muted);font-family:inherit;font-size:.75rem;margin-top:.7rem;cursor:pointer}
+footer{font-size:.74rem;color:var(--muted);margin-top:1rem;text-align:center}
+.opcao{align-items:center}.opcao.marcada{border-color:var(--accent);background:rgba(225,29,46,.10)}
+.opcao .check{margin-left:auto;color:var(--accent);font-weight:800;visibility:hidden}
+.opcao.marcada .check{visibility:visible}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.6rem}
+.fields label{font-size:.7rem;color:var(--muted);font-weight:700;text-transform:uppercase;display:flex;flex-direction:column;gap:.35rem}
+.fields input{background:var(--elev);border:1px solid var(--border);border-radius:.8rem;color:var(--text);font-family:inherit;font-size:.85rem;padding:.65rem .7rem;color-scheme:dark;width:100%}
+.erro{text-align:center;font-size:.78rem;color:var(--muted);min-height:1.25rem;margin-bottom:.75rem;font-weight:500}
+.btn-zap{display:block;width:100%;text-align:center;text-decoration:none;background:var(--accent);color:#fff;padding:1.05rem 1.2rem;border:none;cursor:pointer;font-family:inherit;border-radius:.9rem;font-size:1rem;font-weight:800;box-shadow:0 10px 24px rgba(225,29,46,.35)}
+.btn-zap:active{transform:scale(.99)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1rem}
+.chip{padding:.55rem .8rem;border-radius:999px;background:var(--elev);border:1px solid var(--border);font-size:.78rem;font-weight:600;cursor:pointer}
+.chip.marcada{border-color:var(--accent);background:rgba(225,29,46,.12);color:#fff}
+.player{width:100%;max-width:430px;background:var(--card);border:1px solid var(--border);border-radius:1rem;padding:.8rem 1rem;margin-bottom:.75rem;display:flex;align-items:center;gap:.8rem;position:relative;z-index:10;box-shadow:0 16px 32px rgba(0,0,0,.4)}
+.player-cover{width:2.6rem;height:2.6rem;border-radius:.75rem;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:1.3rem;background:linear-gradient(135deg,var(--blue),var(--accent))}
+.player-info{flex:1;min-width:0}.player-title{font-size:.85rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-sub{font-size:.72rem;color:var(--blue-light)}
+.player-btn{border:none;cursor:pointer;font-family:inherit;font-weight:800}
+#playBtn{width:2.6rem;height:2.6rem;border-radius:50%;background:var(--accent);color:#fff;font-size:1rem;box-shadow:0 8px 18px rgba(225,29,46,.4);flex:0 0 auto}
+#nextBtn{background:var(--elev);color:var(--text);border:1px solid var(--border);border-radius:.65rem;padding:.5rem .65rem;font-size:.72rem;flex:0 0 auto}
+#ytAudio{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px;top:-9999px}
+.compat{background:var(--elev);border:1px solid var(--border);border-radius:1rem;padding:1rem;margin-bottom:1.15rem;position:sticky;top:.75rem;z-index:20}
+.compat-head{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.compat-pct{font-size:1.15rem;color:var(--text);font-weight:800}
+.bar{height:.7rem;background:var(--card);border:1px solid var(--border);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--accent));transition:width .45s ease}
+.compat-msg{font-size:.75rem;color:var(--blue-light);margin-top:.5rem;text-align:center}
+.pergunta{margin-bottom:1.1rem}
+.pergunta .list{margin-bottom:0}
+.veredito{text-align:center}
+
+    /* mobile/WhatsApp */
+    html{-webkit-text-size-adjust:100%}
+    body{min-height:100dvh;padding:max(1rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-right)) max(1rem,env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left))}
+    .chip,.opcao,.item{min-height:44px}
+    .chip{display:inline-flex;align-items:center}
+    #playBtn{width:3rem;height:3rem}
+    #nextBtn{min-height:44px}
+    .btn-yes,.btn-no,.btn-zap{min-height:48px}
+    .fields input{font-size:1rem;min-height:48px;min-width:0}
+    .fields label{min-width:0}
+    @media(max-width:380px){.card{padding:1.15rem}.fields{grid-template-columns:1fr 1fr;gap:.45rem}}
+  </style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<header class="top-bar">❤️ Formulário Oficial de Interesse ✨</header>
+
+<div class="player" id="player" aria-label="Player de música">
+  <div class="player-cover">🎵</div>
+  <div class="player-info">
+    <div id="trackTitle" class="player-title">Perfect — Ed Sheeran</div>
+    <div id="trackSub" class="player-sub">Toque no ▶ pra ouvir aqui mesmo 🎧</div>
+  </div>
+  <button id="nextBtn" class="player-btn" type="button">⏭ Trocar</button>
+  <button id="playBtn" class="player-btn" type="button" aria-label="Tocar música">▶</button>
+</div>
+<iframe id="ytAudio" title="Áudio" allow="autoplay; encrypted-media" aria-hidden="true" tabindex="-1"></iframe>
+
+<main id="step1" class="card">
+  <div class="icon">👀</div>
+  <div style="text-align:center" class="tag">Investigação oficial • Sem pressão</div>
+  <h1>Oi… posso te conhecer? ✨</h1>
+  <p class="sub">Confesso: fiquei curiosa. E em vez de fingir costume, fiz um formulário oficial. É rápido, engraçado e já entrega se a gente combina 😌</p>
+
+  <div class="movie-box">
+    <div class="movie-head">
+      <div><div class="tag">📋 Formulário Oficial</div><div class="title">De interesse (meu)</div></div>
+      <span class="badge">Quiz / Comédia</span>
+    </div>
+    <div class="meta">
+      <div><div class="meta-lbl">❤️ Status</div><div class="meta-val">Tô afim de te conhecer</div></div>
+      <div><div class="meta-lbl">⏰ Duração</div><div class="meta-val">2 minutinhos</div></div>
+    </div>
+  </div>
+
+  <div class="list-head"><span>✨ Um pouquinho de mim:</span><span style="color:var(--accent)">spoilers</span></div>
+  <div class="list">
+    <label class="item"><input type="checkbox" checked /><span><strong>Academia cedinho, moto e praia:</strong> meu dia começa cedo e termina com vontade de mar 🌊</span></label>
+    <label class="item"><input type="checkbox" checked /><span><strong>Dostoiévski, Freud e estoicismo:</strong> gosto de conversa que vai além do “e aí, tudo bem?” 📚</span></label>
+    <label class="item"><input type="checkbox" checked /><span><strong>Maratona de série:</strong> Mentalista, Dexter e Gossip Girl já foram — aceito indicações novas 📺</span></label>
+    <label class="item"><input type="checkbox" checked /><span><strong>Cinema, café e versículo do dia:</strong> combo simples que me ganha fácil ☕</span></label>
+  </div>
+
+  <p id="msg" class="dodge-msg">Topa responder e descobrir nossa compatibilidade? 👇</p>
+  <div class="arena">
+    <button id="yes" type="button" class="btn-yes">Bora! ❤️</button>
+    <button id="no" type="button" class="btn-no">Não 🙈</button>
+  </div>
+</main>
+
+<section id="step2" class="card hidden">
+  <div class="icon">🧪</div>
+  <div style="text-align:center" class="tag">Teste oficial de compatibilidade</div>
+  <h1>Responde aí, sem pensar muito 😌</h1>
+  <p class="sub">Não tem resposta errada. Só tem resposta que me faz sorrir mais.</p>
+
+  <div class="compat">
+    <div class="compat-head"><span>❤️ Compatibilidade</span><span class="compat-pct" id="compatPct">0%</span></div>
+    <div class="bar"><div class="bar-fill" id="compatBar"></div></div>
+    <div class="compat-msg" id="compatMsg">Responde a primeira pra barra acordar 👀</div>
+  </div>
+
+  <div id="quiz"></div>
+
+  <div class="divider"></div>
+  <div class="veredito">
+    <div class="tag">⚖️ Veredito provisório</div>
+    <h1 id="vereditoTitulo" style="margin-top:.35rem;">Aguardando as respostas…</h1>
+    <p class="sub" id="vereditoTexto">Quando terminar o quiz, o tribunal do meu coração se pronuncia.</p>
+  </div>
+
+  <div class="list-head"><span>🎬 Primeiro rolê, se rolar:</span><span style="color:var(--accent)">escolhe 1</span></div>
+  <div class="list" id="roles">
+    <div class="item opcao" data-opcao="Café + conversa boa"><span><strong>Café + conversa boa ☕</strong><br /><span style="color:var(--muted)">Lanche, risada e papo sem pressa</span></span><span class="check">✓</span></div>
+    <div class="item opcao" data-opcao="Praia"><span><strong>Praia 🌊</strong><br /><span style="color:var(--muted)">Mar, sol e pé na areia</span></span><span class="check">✓</span></div>
+    <div class="item opcao" data-opcao="Cinema"><span><strong>Cinema 🎬</strong><br /><span style="color:var(--muted)">Filme, pipoca e comentários depois</span></span><span class="check">✓</span></div>
+    <div class="item opcao" data-opcao="Maratona de série"><span><strong>Maratona de série 🍿</strong><br /><span style="color:var(--muted)">Cobertor, besteiras e “só mais um episódio”</span></span><span class="check">✓</span></div>
+  </div>
+
+  <div class="fields">
+    <label>📅 Dia<input type="date" id="dia" /></label>
+    <label>⏰ Horário<input type="time" id="hora" /></label>
+  </div>
+
+  <div>
+    <div class="row"><span style="color:var(--muted)">❤️ Compatibilidade</span><strong id="resumo-compat">—</strong></div>
+    <div class="row"><span style="color:var(--muted)">🎬 Primeiro rolê</span><strong id="resumo-role">—</strong></div>
+    <div class="row"><span style="color:var(--muted)">📅 Quando</span><strong id="resumo-quando">—</strong></div>
+  </div>
+
+  <div class="terms">
+    <div class="terms-title">📜 Letra miúda do interesse:</div>
+    <ul>
+      <li>• <strong>Cláusula da sinceridade:</strong> Responde do teu jeito — é assim que eu quero te conhecer.</li>
+      <li>• <strong>Cláusula do café:</strong> Se o papo for bom, o segundo café fica automaticamente liberado. ☕</li>
+      <li>• <strong>Cláusula da série:</strong> Spoiler sem aviso é infração gravíssima. 📺</li>
+      <li>• <strong>Cláusula do coração:</strong> Compatibilidade alta não obriga nada… mas me deixa bem animada. ❤️</li>
+    </ul>
+  </div>
+
+  <div class="stamp"><strong>✨ Agora é só me mandar as respostas!</strong><br /><span style="color:var(--muted)">(Spoiler: eu já tô torcendo pelo veredito 😊)</span></div>
+  <p id="erro" class="erro" style="margin-top:.9rem;">Responde o quiz, escolhe o rolê, o dia e o horário ❤️</p>
+  <button id="zap" type="button" class="btn-zap">Confirmar no WhatsApp 💌</button>
+  <button id="back" type="button" class="btn-back">← Voltar pro começo</button>
+</section>
+
+<footer>Formulário Oficial de Interesse • O "não" está temporariamente indisponível ❤️</footer>
+
+<script>
+const numeroDestino='5585982110490';
+
+// Player só de áudio (sem vídeo visível)
+const tracks=[
+  {id:'2Vv-BfVoq4g',title:'Perfect — Ed Sheeran'},
+  {id:'yC9_k_0vm48',title:'Sertanejo romântico (ao vivo)'},
+  {id:'MWh78SM5G7k',title:'Oceano — Djavan'},
+  {id:'450p7goxZqg',title:'All of Me — John Legend'},
+  {id:'2I0oTDf6GR4',title:'Lo-fi romântico'}
+];
+let trackIdx=0,playing=false,loaded=false;
+const yt=document.getElementById('ytAudio');
+const playBtn=document.getElementById('playBtn');
+const nextBtn=document.getElementById('nextBtn');
+const trackTitle=document.getElementById('trackTitle');
+const trackSub=document.getElementById('trackSub');
+function ytCmd(func){if(yt.contentWindow)yt.contentWindow.postMessage(JSON.stringify({event:'command',func:func,args:[]}),'*');}
+function loadTrack(autoplay){yt.src='https://www.youtube-nocookie.com/embed/'+tracks[trackIdx].id+'?autoplay='+(autoplay?1:0)+'&playsinline=1&enablejsapi=1&controls=0';loaded=true;}
+function updatePlayer(){
+  trackTitle.textContent=tracks[trackIdx].title;
+  playBtn.textContent=playing?'⏸':'▶';
+  trackSub.textContent=playing?'Tocando aqui mesmo 🎧':'Toque no ▶ pra ouvir aqui mesmo 🎧';
+}
+playBtn.addEventListener('click',function(){
+  if(!loaded){loadTrack(true);playing=true;}
+  else if(playing){ytCmd('pauseVideo');playing=false;}
+  else{ytCmd('playVideo');playing=true;}
+  updatePlayer();
+});
+nextBtn.addEventListener('click',function(){
+  trackIdx=(trackIdx+1)%tracks.length;
+  if(loaded)loadTrack(playing);
+  updatePlayer();
+});
+updatePlayer();
+
+// Botão que foge
+let count=0;
+const phrases=[
+  'Erro 403: esse botão não está funcionando hoje! 😌',
+  'Opa, escorregou! O botão certo é o vermelho 👉',
+  'Nem brinca! É só um quiz rapidinho ✨',
+  'Esse botão foi desativado por motivos de curiosidade 🙈❤️',
+  'Pode clicar no outro sem medo, prometo que é divertido! 😊'
+];
+const labels=['Não 🙈','Será? 👀','Opa, errei! 🏃','Bloqueado! 😌','Aqui não! ✨','É sim! ❤️'];
+const msg=document.getElementById('msg');
+const yes=document.getElementById('yes');
+const no=document.getElementById('no');
+const step1=document.getElementById('step1');
+const step2=document.getElementById('step2');
+function dodge(e){
+  if(e)e.preventDefault();
+  count++;
+  msg.textContent=phrases[(count-1)%phrases.length];
+  msg.style.color='var(--accent)';
+  no.textContent=labels[Math.min(count,labels.length-1)];
+  yes.style.transform='scale('+Math.min(1+count*.05,1.22)+')';
+  const x=(Math.random()*2-1)*55,y=(Math.random()*2-1)*50,r=(Math.random()*16-8).toFixed(1);
+  no.style.transform='translate('+x.toFixed(0)+'px,'+y.toFixed(0)+'px) rotate('+r+'deg)';
+}
+no.addEventListener('mouseenter',dodge);
+no.addEventListener('touchstart',dodge,{passive:false});
+no.addEventListener('click',dodge);
+yes.addEventListener('click',function(){step1.classList.add('hidden');step2.classList.remove('hidden');boom();window.scrollTo({top:0,behavior:'smooth'});});
+document.getElementById('back').addEventListener('click',function(){step2.classList.add('hidden');step1.classList.remove('hidden');});
+
+// Quiz
+const perguntas=[
+  {q:'🌅 Teu domingo ideal é…',opcoes:[
+    {t:'Praia cedinho e café depois 🌊☕',p:20},
+    {t:'Maratona de série sem culpa 📺',p:18},
+    {t:'Livro, café e silêncio bom 📚',p:17},
+    {t:'Dormir até o almoço, sem pressa 😴',p:10}]},
+  {q:'🏋️ Academia às 5h30 da manhã: tu topa?',opcoes:[
+    {t:'Topo! Já deixo a roupa separada 💪',p:20},
+    {t:'Topo se tiver café depois ☕',p:16},
+    {t:'Vou, mas reclamando com carinho 😅',p:13},
+    {t:'Só se for pra me ver… 👀',p:18}]},
+  {q:'📚 Dostoiévski ou série?',opcoes:[
+    {t:'Os dois, um de cada vez 😌',p:20},
+    {t:'Dostoiévski, sem pensar',p:18},
+    {t:'Série, e te indico uma boa',p:16},
+    {t:'Freud explica essa dúvida 🛋️',p:19}]},
+  {q:'🌊 Praia ou cinema?',opcoes:[
+    {t:'Praia de dia, cinema à noite ✨',p:20},
+    {t:'Praia, sempre 🌊',p:18},
+    {t:'Cinema com pipoca grande 🍿',p:17},
+    {t:'Tu escolhe, eu acompanho ❤️',p:19}]},
+  {q:'🏍️ Rolê de moto, como tu vai?',opcoes:[
+    {t:'Capacete na mão, bora! 🏍️',p:20},
+    {t:'De carona, segurando firme 😌',p:18},
+    {t:'Prefiro ir conversando no caminho 🚗',p:12},
+    {t:'Se for contigo, eu vou 👀',p:19}]},
+  {q:'☀️ Pra começar o dia bem, tu prefere…',opcoes:[
+    {t:'Versículo do dia + café 🙏☕',p:20},
+    {t:'Uma frase estoica pra focar 🏛️',p:18},
+    {t:'Música boa e lanche caprichado 🎵',p:15},
+    {t:'Um bom dia teu já resolve ❤️',p:19}]}
+];
+const respostas=new Array(perguntas.length).fill(null);
+const quizEl=document.getElementById('quiz');
+perguntas.forEach(function(pergunta,qi){
+  const wrap=document.createElement('div');
+  wrap.className='pergunta';
+  const head=document.createElement('div');
+  head.className='list-head';
+  head.innerHTML='<span>'+pergunta.q+'</span><span style="color:var(--accent)">'+(qi+1)+'/'+perguntas.length+'</span>';
+  wrap.appendChild(head);
+  const lista=document.createElement('div');
+  lista.className='list';
+  pergunta.opcoes.forEach(function(opcao){
+    const item=document.createElement('div');
+    item.className='item opcao';
+    item.innerHTML='<span>'+opcao.t+'</span><span class="check">✓</span>';
+    item.addEventListener('click',function(){
+      lista.querySelectorAll('.opcao').forEach(function(o){o.classList.remove('marcada');});
+      item.classList.add('marcada');
+      respostas[qi]={pergunta:pergunta.q.replace(/^[^\s]+\s/,''),resposta:opcao.t,pontos:opcao.p};
+      atualizar();
+    });
+    lista.appendChild(item);
+  });
+  wrap.appendChild(lista);
+  quizEl.appendChild(wrap);
+});
+
+let role='';
+const dia=document.getElementById('dia');
+const hora=document.getElementById('hora');
+const erro=document.getElementById('erro');
+const zap=document.getElementById('zap');
+function hojeISO(){const a=new Date(),pad=n=>String(n).padStart(2,'0');return a.getFullYear()+'-'+pad(a.getMonth()+1)+'-'+pad(a.getDate());}
+dia.min=hojeISO();
+
+function compatibilidade(){
+  const respondidas=respostas.filter(Boolean);
+  if(!respondidas.length)return 0;
+  const pontos=respondidas.reduce(function(s,r){return s+r.pontos;},0);
+  return Math.round((pontos/(respondidas.length*20))*100);
+}
+function quizCompleto(){return respostas.every(Boolean);}
+
+function problemaAtual(){
+  if(dia.value&&dia.value<hojeISO())return'Essa data já passou 📅 Escolhe hoje ou um dia depois ❤️';
+  if(dia.value===hojeISO()&&hora.value){
+    const q=new Date(dia.value+'T'+hora.value);
+    if(!isNaN(q)&&q<=new Date())return'Esse horário de hoje já passou ⏰ Escolhe um horário mais tarde ❤️';
+  }
+  if(!quizCompleto())return'Responde todas as perguntinhas do quiz 🧪';
+  if(!role)return'Escolhe o primeiro rolê 🎬';
+  if(!dia.value||!hora.value)return'Escolhe o dia e o horário 📅';
+  const quando=new Date(dia.value+'T'+hora.value);
+  if(isNaN(quando))return'Essa data não existe 🤔';
+  if(quando<=new Date())return'Esse dia/horário já passou ⏰ Escolhe um dia/horário depois de agora ❤️';
+  return'';
+}
+
+function atualizar(){
+  dia.min=hojeISO();
+  const pct=compatibilidade();
+  const respondidas=respostas.filter(Boolean).length;
+  document.getElementById('compatPct').textContent=pct+'%';
+  document.getElementById('compatBar').style.width=pct+'%';
+  const compatMsg=document.getElementById('compatMsg');
+  if(!respondidas)compatMsg.textContent='Responde a primeira pra barra acordar 👀';
+  else if(!quizCompleto())compatMsg.textContent=respondidas+' de '+perguntas.length+' respondidas… tô gostando do rumo 😌';
+  else if(pct>=90)compatMsg.textContent='Isso aqui tá perigoso de tão compatível ❤️';
+  else if(pct>=75)compatMsg.textContent='Compatibilidade alta, hein? 👀';
+  else compatMsg.textContent='Diferentes também se completam ✨';
+
+  const vt=document.getElementById('vereditoTitulo');
+  const vx=document.getElementById('vereditoTexto');
+  if(!quizCompleto()){
+    vt.textContent='Aguardando as respostas…';
+    vx.textContent='Quando terminar o quiz, o tribunal do meu coração se pronuncia.';
+  }else if(pct>=90){
+    vt.textContent='Veredito: combinamos demais! ❤️';
+    vx.textContent='O tribunal decidiu: esse primeiro rolê precisa acontecer. Eu já tô afim, agora é contigo.';
+  }else if(pct>=75){
+    vt.textContent='Veredito: deu match de verdade 👀';
+    vx.textContent='Temos muito em comum — e o que falta, a gente descobre conversando no primeiro rolê.';
+  }else{
+    vt.textContent='Veredito: opostos que se atraem ✨';
+    vx.textContent='A gente é diferente em umas coisas, e é justamente isso que me deixou curiosa.';
+  }
+
+  document.getElementById('resumo-compat').textContent=respondidas?pct+'%':'—';
+  document.getElementById('resumo-role').textContent=role||'—';
+  let quando='—';
+  if(dia.value){quando=dia.value.split('-').reverse().join('/');if(hora.value)quando+=' às '+hora.value;}
+  document.getElementById('resumo-quando').textContent=quando;
+  erro.textContent=problemaAtual()||'Tudo pronto! É só confirmar 👇';
+}
+
+document.querySelectorAll('#roles .opcao').forEach(function(item){
+  item.addEventListener('click',function(){
+    document.querySelectorAll('#roles .opcao').forEach(function(o){o.classList.remove('marcada');});
+    item.classList.add('marcada');
+    role=item.dataset.opcao;
+    atualizar();
+  });
+});
+dia.addEventListener('input',atualizar);
+hora.addEventListener('input',atualizar);
+atualizar();
+
+zap.addEventListener('click',function(){
+  atualizar();
+  const problema=problemaAtual();
+  if(problema){erro.textContent=problema;erro.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  const data=dia.value.split('-').reverse().join('/');
+  const semEmoji=function(t){return t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu,'').replace(/\s+/g,' ').trim();};
+  const linhas=respostas.map(function(r){return '- '+semEmoji(r.pergunta)+' '+semEmoji(r.resposta);}).join('\n');
+  const texto='Oi! Respondi teu Formulário Oficial de Interesse 😊\n\nCompatibilidade: '+compatibilidade()+'% ❤️\n\nMinhas respostas:\n'+linhas+'\n\nPrimeiro rolê: '+role+'\nDia: '+data+' às '+hora.value+'\n\nBora se conhecer? ✨';
+  window.open('https://wa.me/'+numeroDestino+'?text='+encodeURIComponent(texto),'_blank','noopener');
+});
+
+// Confete
+const canvas=document.getElementById('confetti');
+const ctx=canvas.getContext('2d');
+let parts=[];
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight;}
+addEventListener('resize',resize);resize();
+function boom(){
+  resize();
+  const cols=['#e11d2e','#2563eb','#93c5fd','#f8fafc','#fb7185'];
+  parts=Array.from({length:80},function(_,i){return{x:canvas.width/2+(Math.random()-.5)*100,y:canvas.height/2,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:Math.random()*7+4,c:cols[i%cols.length],r:Math.random()*360,vr:(Math.random()-.5)*10,a:1};});
+  requestAnimationFrame(tick);
+}
+function tick(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  let alive=false;
+  parts.forEach(function(p){
+    p.x+=p.vx;p.y+=p.vy;p.vy+=.32;p.r+=p.vr;p.a-=.008;
+    if(p.a>0&&p.y<canvas.height+20){
+      alive=true;ctx.save();ctx.globalAlpha=Math.max(0,p.a);ctx.translate(p.x,p.y);ctx.rotate(p.r*Math.PI/180);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.65);ctx.restore();
+    }
+  });
+  if(alive)requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
