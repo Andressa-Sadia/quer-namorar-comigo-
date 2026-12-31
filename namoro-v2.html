@@ -108,6 +108,9 @@
   .player-sub{color:var(--accent);font-size:.74rem;font-weight:600;margin-top:.12rem}
   .play-btn{flex:0 0 auto;width:2.9rem;height:2.9rem;border:none;border-radius:.85rem;background:var(--accent);color:var(--accent-fg);font-size:1.15rem;cursor:pointer;box-shadow:0 8px 20px rgba(245,158,11,.3);display:flex;align-items:center;justify-content:center;text-decoration:none}
   .player-actions{display:flex;justify-content:space-between;gap:.6rem;margin-top:.75rem}
+  .yt-wrap{display:none;margin-top:.8rem;border-radius:.9rem;overflow:hidden;border:1px solid var(--border);aspect-ratio:16/9;background:#000}
+  .yt-wrap.on{display:block}
+  .yt-wrap iframe{width:100%;height:100%;border:0;display:block}
   .mini-btn{background:var(--elev);border:1px solid var(--border);color:var(--text);font-family:inherit;font-size:.76rem;font-weight:700;border-radius:.65rem;padding:.5rem .75rem;cursor:pointer;text-decoration:none}
   .official{margin:1rem 0 .2rem;padding:.95rem;border-radius:.95rem;border:1px solid rgba(245,158,11,.55);background:rgba(245,158,11,.1);font-size:.83rem;line-height:1.55}
   .official-title{color:var(--accent);font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.35rem}
@@ -137,10 +140,11 @@
     <div class="cover" id="cover">🎵</div>
     <div class="player-meta">
       <div class="player-title" id="songTitle">Nossa música</div>
-      <div class="player-sub">Toque no ▶ pra ouvir no YouTube 🎧</div>
+      <div class="player-sub" id="playerSub">Toque no ▶ pra ouvir aqui mesmo 🎧</div>
     </div>
-    <a class="play-btn" id="playBtn" href="#" target="_blank" rel="noopener" aria-label="Ouvir no YouTube">▶</a>
+    <button type="button" class="play-btn" id="playBtn" aria-label="Tocar música aqui">▶</button>
   </div>
+  <div class="yt-wrap" id="ytWrap"><iframe id="ytFrame" title="Player de música" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
   <div class="player-actions">
     <button type="button" class="mini-btn" id="swapSong">⏭ Trocar música</button>
     <a class="mini-btn" id="openYt" href="#" target="_blank" rel="noopener">▶ Abrir no YouTube ↗</a>
@@ -289,21 +293,48 @@
   var selectedStars = 0;
 
   var songs = [
-    { title: 'Nossa música — playlist romântica', emoji: '🎵', q: 'playlist músicas românticas' },
-    { title: 'Sertanejo romântico (ao vivo)', emoji: '🤠', q: 'sertanejo romântico ao vivo' },
-    { title: 'MPB pra namorar', emoji: '🎸', q: 'mpb romântica playlist' },
-    { title: 'Pop romântico', emoji: '🎤', q: 'pop romântico playlist' },
-    { title: 'Lo-fi pra relaxar a dois', emoji: '🎧', q: 'lofi romântico playlist' }
+    { title: 'Perfect — Ed Sheeran', emoji: '💛', id: '2Vv-BfVoq4g' },
+    { title: 'Aquela Pessoa — Henrique & Juliano (ao vivo)', emoji: '🤠', id: 'yC9_k_0vm48' },
+    { title: 'Oceano — Djavan', emoji: '🎸', id: 'MWh78SM5G7k' },
+    { title: 'All of Me — John Legend', emoji: '🎤', id: '450p7goxZqg' },
+    { title: 'Lo-fi pra relaxar a dois (1h)', emoji: '🎧', id: '2I0oTDf6GR4' }
   ];
   var songIdx = 0;
+  var playing = false;
+  var ytWrap = document.getElementById('ytWrap');
+  var ytFrame = document.getElementById('ytFrame');
+  var playBtn = document.getElementById('playBtn');
+  function embedUrl(id) {
+    return 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1';
+  }
   function renderSong() {
     var song = songs[songIdx];
     document.getElementById('songTitle').textContent = song.title;
     document.getElementById('cover').textContent = song.emoji;
-    var url = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(song.q);
-    document.getElementById('playBtn').href = url;
-    document.getElementById('openYt').href = url;
+    document.getElementById('openYt').href = 'https://www.youtube.com/watch?v=' + song.id;
+    if (playing) ytFrame.src = embedUrl(song.id);
   }
+  playBtn.addEventListener('click', function () {
+    if (!playing) {
+      ytWrap.classList.add('on');
+      if (ytFrame.src && ytFrame.src.indexOf(songs[songIdx].id) !== -1) {
+        ytFrame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), '*');
+      } else {
+        ytFrame.src = embedUrl(songs[songIdx].id);
+      }
+      playing = true;
+      playBtn.textContent = '⏸';
+      playBtn.setAttribute('aria-label', 'Pausar música');
+      document.getElementById('playerSub').textContent = 'Tocando aqui mesmo 🎧';
+    } else {
+      // pausa sem sair da página (comando da API do player embutido)
+      ytFrame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
+      playing = false;
+      playBtn.textContent = '▶';
+      playBtn.setAttribute('aria-label', 'Tocar música aqui');
+      document.getElementById('playerSub').textContent = 'Pausado — toque no ▶ pra continuar 🎧';
+    }
+  });
   document.getElementById('swapSong').addEventListener('click', function () {
     songIdx = (songIdx + 1) % songs.length;
     renderSong();
