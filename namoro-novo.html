@@ -97,12 +97,13 @@
     }
     .erro { text-align: center; font-size: 0.78rem; color: var(--muted); min-height: 1.25rem; margin-bottom: 0.75rem; font-weight: 500; }
     .btn-zap {
-      display: block; text-align: center; text-decoration: none;
-      background: #25d366; color: #0b2e1a; padding: 0.85rem 1.2rem;
-      border-radius: 0.85rem; font-size: 0.86rem; font-weight: 800;
-      box-shadow: 0 8px 20px rgba(37,211,102,0.25);
+      display: block; width: 100%; text-align: center; text-decoration: none;
+      background: var(--accent); color: #fff; padding: 1.05rem 1.2rem;
+      border: none; cursor: pointer; font-family: inherit;
+      border-radius: 0.9rem; font-size: 1rem; font-weight: 800;
+      box-shadow: 0 10px 24px rgba(225,29,46,0.35);
     }
-    .btn-zap[hidden] { display: none; }
+    .btn-zap:active { transform: scale(0.99); }
 
     .player { width:100%; max-width:430px; background:var(--card); border:1px solid var(--border); border-radius:1rem; padding:0.8rem 1rem; margin-bottom:0.75rem; display:flex; align-items:center; gap:0.8rem; position:relative; z-index:10; box-shadow:0 16px 32px rgba(0,0,0,0.4); }
     .player-cover { width:2.6rem; height:2.6rem; border-radius:0.75rem; flex:0 0 auto; display:flex; align-items:center; justify-content:center; font-size:1.3rem; background:linear-gradient(135deg,var(--blue),var(--accent)); }
@@ -215,7 +216,7 @@
     </div>
 
     <p id="erro" class="erro" style="margin-top:0.9rem;">Escolhe o encontro, o dia e o horário ❤️</p>
-    <a id="zap" class="btn-zap" target="_blank" rel="noopener" hidden>Confirmar pelo WhatsApp 💌</a>
+    <button id="zap" type="button" class="btn-zap">Confirmar no WhatsApp 💌</button>
 
     <button id="back" type="button" class="btn-back">← Voltar para a pergunta</button>
   </section>
@@ -315,7 +316,36 @@
     const resumoEncontro = document.getElementById('resumo-encontro');
     const resumoQuando = document.getElementById('resumo-quando');
 
+    function hojeISO() {
+      const agora = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return agora.getFullYear() + '-' + pad(agora.getMonth() + 1) + '-' + pad(agora.getDate());
+    }
+    dia.min = hojeISO();
+
+    function problemaAtual() {
+      // Data passada tem prioridade no aviso, mesmo se faltar outra escolha
+      if (dia.value && dia.value < hojeISO()) return 'Essa data já passou 📅 Escolhe hoje ou um dia depois ❤️';
+      if (dia.value === hojeISO() && hora.value) {
+        const quandoHoje = new Date(dia.value + 'T' + hora.value);
+        if (!isNaN(quandoHoje) && quandoHoje <= new Date()) return 'Esse horário de hoje já passou ⏰ Escolhe um horário mais tarde ❤️';
+      }
+      if (!escolha) return 'Escolhe o encontro primeiro ❤️';
+      if (!dia.value || !hora.value) return 'Escolhe o dia e o horário 📅';
+      const quandoDate = new Date(dia.value + 'T' + hora.value);
+      if (isNaN(quandoDate)) return 'Essa data não existe 🤔';
+      if (quandoDate <= new Date()) return 'Esse dia/horário já passou ⏰ Escolhe um dia/horário depois de agora ❤️';
+      return '';
+    }
+
+    function linkZap() {
+      const data = dia.value.split('-').reverse().join('/');
+      return 'https://wa.me/5585982110490?text=' +
+        encodeURIComponent('Sua amada disse SIM e escolheu a seguinte opção: ' + escolha + ' em ' + data + ' às ' + hora.value);
+    }
+
     function atualizar() {
+      dia.min = hojeISO();
       resumoEncontro.textContent = escolha || '—';
       let quando = '—';
       if (dia.value) {
@@ -324,26 +354,20 @@
       }
       resumoQuando.textContent = quando;
 
-      let problema = '';
-      if (!escolha) problema = 'Escolhe o encontro primeiro ❤️';
-      else if (!dia.value || !hora.value) problema = 'Escolhe o dia e o horário 📅';
-      else {
-        const quandoDate = new Date(dia.value + 'T' + hora.value);
-        if (isNaN(quandoDate)) problema = 'Essa data não existe 🤔';
-        else if (quandoDate <= new Date()) problema = 'Esse dia/horário já passou ⏰';
-      }
+      // Botão de confirmar fica sempre visível; o aviso diz o que falta
+      erro.textContent = problemaAtual() || 'Tudo pronto! É só confirmar 👇';
+    }
 
+    zap.addEventListener('click', function () {
+      atualizar();
+      const problema = problemaAtual();
       if (problema) {
         erro.textContent = problema;
-        zap.hidden = true;
+        erro.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
       }
-      erro.textContent = 'Tudo pronto! É só confirmar 👇';
-      const data = dia.value.split('-').reverse().join('/');
-      zap.href = 'https://wa.me/5585982110490?text=' +
-        encodeURIComponent('Sua amada disse SIM e escolheu a seguinte opção: ' + escolha + ' em ' + data + ' às ' + hora.value);
-      zap.hidden = false;
-    }
+      window.open(linkZap(), '_blank', 'noopener');
+    });
 
     document.querySelectorAll('.opcao').forEach(function (item) {
       item.addEventListener('click', function () {
