@@ -176,10 +176,10 @@ footer{font-size:.74rem;color:var(--muted);margin-top:1rem;text-align:center}
 
   <div class="list-head"><span>🎬 Primeiro rolê, se rolar:</span><span style="color:var(--accent)">escolhe 1</span></div>
   <div class="list" id="roles">
-    <div class="item opcao" data-opcao="Café + conversa boa ☕"><span><strong>Café + conversa boa ☕</strong><br /><span style="color:var(--muted)">Lanche, risada e papo sem pressa</span></span><span class="check">✓</span></div>
-    <div class="item opcao" data-opcao="Praia 🌊"><span><strong>Praia 🌊</strong><br /><span style="color:var(--muted)">Mar, sol e pé na areia</span></span><span class="check">✓</span></div>
-    <div class="item opcao" data-opcao="Cinema 🎬"><span><strong>Cinema 🎬</strong><br /><span style="color:var(--muted)">Filme, pipoca e comentários depois</span></span><span class="check">✓</span></div>
-    <div class="item opcao" data-opcao="Maratona de série 🍿"><span><strong>Maratona de série 🍿</strong><br /><span style="color:var(--muted)">Cobertor, besteiras e “só mais um episódio”</span></span><span class="check">✓</span></div>
+    <div class="item opcao" data-opcao="Café + conversa boa"><span><strong>Café + conversa boa ☕</strong><br /><span style="color:var(--muted)">Lanche, risada e papo sem pressa</span></span><span class="check">✓</span></div>
+    <div class="item opcao" data-opcao="Praia"><span><strong>Praia 🌊</strong><br /><span style="color:var(--muted)">Mar, sol e pé na areia</span></span><span class="check">✓</span></div>
+    <div class="item opcao" data-opcao="Cinema"><span><strong>Cinema 🎬</strong><br /><span style="color:var(--muted)">Filme, pipoca e comentários depois</span></span><span class="check">✓</span></div>
+    <div class="item opcao" data-opcao="Maratona de série"><span><strong>Maratona de série 🍿</strong><br /><span style="color:var(--muted)">Cobertor, besteiras e “só mais um episódio”</span></span><span class="check">✓</span></div>
   </div>
 
   <div class="fields">
@@ -459,7 +459,8 @@ zap.addEventListener('click',function(){
   const problema=problemaAtual();
   if(problema){erro.textContent=problema;erro.scrollIntoView({behavior:'smooth',block:'center'});return;}
   const data=dia.value.split('-').reverse().join('/');
-  const linhas=respostas.map(function(r){return '• '+r.pergunta+' '+r.resposta;}).join('\n');
+  const semEmoji=function(t){return t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu,'').replace(/\s+/g,' ').trim();};
+  const linhas=respostas.map(function(r){return '- '+semEmoji(r.pergunta)+' '+semEmoji(r.resposta);}).join('\n');
   const texto='Oi! Respondi teu Formulário Oficial de Interesse 😊\n\nCompatibilidade: '+compatibilidade()+'% ❤️\n\nMinhas respostas:\n'+linhas+'\n\nPrimeiro rolê: '+role+'\nDia: '+data+' às '+hora.value+'\n\nBora se conhecer? ✨';
   window.open('https://wa.me/'+numeroDestino+'?text='+encodeURIComponent(texto),'_blank','noopener');
 });
