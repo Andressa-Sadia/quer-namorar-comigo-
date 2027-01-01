@@ -124,7 +124,7 @@ footer a{color:var(--blue-light)}
 
   <div class="divider"></div>
   <div class="tag">🧪 Tuas preferências de referência</div>
-  <p class="sub" style="margin-top:.4rem;">Escolhe 1 em cada. É disso que o quiz da outra pessoa vai nascer.</p>
+  <p class="sub" style="margin-top:.4rem;">Pode escolher mais de uma em cada. É disso que o quiz da outra pessoa vai nascer.</p>
   <div id="c-prefs"></div>
 
   <p id="c-erro" class="erro">Preenche nome, idade, WhatsApp e as preferências ❤️</p>
@@ -175,7 +175,7 @@ footer a{color:var(--blue-light)}
   <div class="icon">🧪</div>
   <div class="tag">Teste oficial de compatibilidade</div>
   <h1>Responde aí, sem pensar muito 😌</h1>
-  <p class="sub">Não tem resposta errada. Só tem resposta que combina mais.</p>
+  <p class="sub">Não tem resposta errada — e pode marcar mais de uma em cada pergunta. Só tem resposta que combina mais.</p>
 
   <div class="field">
     <label>🙋 Teu nome<input id="r-nome" type="text" maxlength="40" autocomplete="name" placeholder="Pra eu saber quem respondeu" /></label>
@@ -307,28 +307,47 @@ function decodeCriador(s){
     while(b64.length%4)b64+='=';
     var p=JSON.parse(decodeURIComponent(escape(atob(b64))));
     if(!p||!p.n||!Array.isArray(p.p)||p.p.length!==CATEGORIAS.length)return null;
+    var prefs=[];
     for(var k=0;k<CATEGORIAS.length;k++){
-      if(typeof p.p[k]!=='number'||p.p[k]<0||p.p[k]>=CATEGORIAS[k].opcoes.length)return null;
+      var lista=Array.isArray(p.p[k])?p.p[k]:[p.p[k]];
+      var limpa=[];
+      for(var j=0;j<lista.length;j++){
+        var v=lista[j];
+        if(typeof v!=='number'||v<0||v>=CATEGORIAS[k].opcoes.length)return null;
+        if(limpa.indexOf(v)===-1)limpa.push(v);
+      }
+      if(!limpa.length)return null;
+      prefs.push(limpa);
     }
     var zap=normalizarZap(p.w);
     if(!zap)return null;
-    return{nome:String(p.n).slice(0,40),idade:p.i,cidade:String(p.c||'').slice(0,40),whatsapp:zap,bio:String(p.b||'').slice(0,220),gostos:String(p.g||'').slice(0,120),prefs:p.p};
+    return{nome:String(p.n).slice(0,40),idade:p.i,cidade:String(p.c||'').slice(0,40),whatsapp:zap,bio:String(p.b||'').slice(0,220),gostos:String(p.g||'').slice(0,120),prefs:prefs};
   }catch(e){return null;}
 }
+function comoLista(v){return Array.isArray(v)?v:(v===null||v===undefined?[]:[v]);}
 function gerarQuiz(criador){
   return CATEGORIAS.map(function(cat,idx){
-    return{id:cat.id,pergunta:cat.pergunta,opcoes:cat.opcoes,preferida:criador.prefs[idx]};
+    var pref=comoLista(criador.prefs[idx]);
+    return{id:cat.id,pergunta:cat.pergunta,opcoes:cat.opcoes,preferida:pref[0],preferidas:pref};
   });
 }
-function pontosResposta(catIdx,preferida,resposta){
-  if(resposta===preferida)return 20;
+function pontosResposta(catIdx,preferidas,respostas){
+  var pref=comoLista(preferidas),resp=comoLista(respostas);
+  if(!resp.length||!pref.length)return 0;
+  var comuns=resp.filter(function(r){return pref.indexOf(r)!==-1;}).length;
+  if(comuns){
+    if(comuns===pref.length&&resp.length===pref.length)return 20;
+    return 16+4*(comuns/Math.max(pref.length,resp.length));
+  }
   var cat=CATEGORIAS[catIdx];
-  if(cat.opcoes[resposta]&&cat.opcoes[preferida]&&cat.opcoes[resposta].tag===cat.opcoes[preferida].tag)return 14;
-  return 8;
+  var mesmaVibe=resp.some(function(r){
+    return cat.opcoes[r]&&pref.some(function(p){return cat.opcoes[p]&&cat.opcoes[r].tag===cat.opcoes[p].tag;});
+  });
+  return mesmaVibe?14:8;
 }
 function compatibilidade(criador,respostas){
   var total=CATEGORIAS.length*20,pontos=0;
-  respostas.forEach(function(r,idx){if(r!==null&&r!==undefined)pontos+=pontosResposta(idx,criador.prefs[idx],r);});
+  respostas.forEach(function(r,idx){pontos+=pontosResposta(idx,criador.prefs[idx],r);});
   return Math.round((pontos/total)*100);
 }
 function veredito(pct,completo){
@@ -341,8 +360,9 @@ function veredito(pct,completo){
 function mensagemWhats(criador,quem,pct,respostas,role,dataBR,hora){
   var linhas=['Oi, '+criador.nome+'! Sou '+quem+' 😊','Respondi teu Formulário Oficial de Interesse ✨','','❤️ Compatibilidade: '+pct+'%','','🧪 Minhas respostas:'];
   respostas.forEach(function(r,idx){
-    var cat=CATEGORIAS[idx],op=cat.opcoes[r];
-    linhas.push('- '+cat.titulo.replace(/^[^\s]+\s/,'')+': '+op.v+' '+op.e);
+    var cat=CATEGORIAS[idx];
+    var escolhidas=comoLista(r).map(function(oi){var op=cat.opcoes[oi];return op.v+' '+op.e;});
+    linhas.push('- '+cat.titulo.replace(/^[^\s]+\s/,'')+': '+escolhidas.join(', '));
   });
   if(role)linhas.push('','🎬 Primeiro rolê: '+role);
   if(dataBR)linhas.push('📅 Dia: '+dataBR+(hora?' às '+hora:''));
@@ -406,7 +426,7 @@ const criador=codigo?CA.decodeCriador(codigo):null;
 if(!criador){
   /* ===== MODO CRIADOR ===== */
   $('criador').classList.remove('hidden');
-  const prefsSel=new Array(CA.CATEGORIAS.length).fill(null);
+  const prefsSel=CA.CATEGORIAS.map(()=>new Set());
   const prefsEl=$('c-prefs');
   CA.CATEGORIAS.forEach(function(cat,idx){
     const wrap=document.createElement('div');wrap.className='pergunta';
@@ -418,9 +438,9 @@ if(!criador){
       const b=document.createElement('button');b.type='button';b.className='chip';
       b.textContent=op.v+' '+op.e;
       b.addEventListener('click',function(){
-        chips.querySelectorAll('.chip').forEach(c=>c.classList.remove('marcada'));
-        b.classList.add('marcada');prefsSel[idx]=oi;
-        $('c-erro').textContent='Escolhendo tuas preferências… '+(prefsSel.filter(x=>x!==null).length)+' de '+CA.CATEGORIAS.length+' ✨';
+        if(prefsSel[idx].has(oi)){prefsSel[idx].delete(oi);b.classList.remove('marcada');}
+        else{prefsSel[idx].add(oi);b.classList.add('marcada');}
+        $('c-erro').textContent='Escolhendo tuas preferências… '+(prefsSel.filter(x=>x.size).length)+' de '+CA.CATEGORIAS.length+' categorias ✨';
       });
       chips.appendChild(b);
     });
@@ -436,8 +456,8 @@ if(!criador){
     if(!nome)return falha('Coloca teu nome 🙋');
     if(!idade||idade<18||idade>99)return falha('Coloca tua idade (18+) 🎂');
     if(!zap)return falha('Confere teu WhatsApp com DDD 📱');
-    if(prefsSel.some(x=>x===null))return falha('Escolhe 1 preferência em cada categoria 🧪 ('+prefsSel.filter(x=>x!==null).length+' de '+CA.CATEGORIAS.length+')');
-    const dados={nome:nome,idade:idade,cidade:$('c-cidade').value.trim(),whatsapp:zap,bio:$('c-bio').value.trim(),gostos:$('c-gostos').value.trim(),prefs:prefsSel.slice()};
+    if(prefsSel.some(x=>!x.size))return falha('Escolhe pelo menos 1 preferência em cada categoria 🧪 ('+prefsSel.filter(x=>x.size).length+' de '+CA.CATEGORIAS.length+')');
+    const dados={nome:nome,idade:idade,cidade:$('c-cidade').value.trim(),whatsapp:zap,bio:$('c-bio').value.trim(),gostos:$('c-gostos').value.trim(),prefs:prefsSel.map(x=>Array.from(x).sort((a,b)=>a-b))};
     const link=location.origin+location.pathname+'?c='+CA.encodeCriador(dados);
     $('c-link').value=link;
     $('c-previa').href=link;
@@ -466,8 +486,9 @@ if(!criador){
   const itens=[];
   if(criador.gostos)itens.push('<strong>Gosto muito de:</strong> '+esc(criador.gostos)+' ⭐');
   criador.prefs.slice(0,3).forEach(function(p,idx){
-    const cat=CA.CATEGORIAS[idx],op=cat.opcoes[p];
-    itens.push('<strong>'+esc(cat.titulo.replace(/^[^\s]+\s/,''))+':</strong> '+esc(op.v)+' '+op.e);
+    const cat=CA.CATEGORIAS[idx];
+    const ops=(Array.isArray(p)?p:[p]).map(oi=>esc(cat.opcoes[oi].v)+' '+cat.opcoes[oi].e);
+    itens.push('<strong>'+esc(cat.titulo.replace(/^[^\s]+\s/,''))+':</strong> '+ops.join(', '));
   });
   if(!itens.length)itens.push('<strong>Curiosidade oficial:</strong> quero saber se a gente combina 👀');
   spoilers.innerHTML=itens.map(t=>'<div class="item"><span>'+t+'</span></div>').join('');
@@ -493,7 +514,7 @@ if(!criador){
 
   // Quiz gerado das preferências do criador
   const perguntas=CA.gerarQuiz(criador);
-  const respostas=new Array(perguntas.length).fill(null);
+  const respostas=perguntas.map(()=>new Set());
   const quizEl=$('quiz');
   perguntas.forEach(function(pergunta,qi){
     const wrap=document.createElement('div');wrap.className='pergunta';
@@ -505,8 +526,9 @@ if(!criador){
       const item=document.createElement('div');item.className='item opcao';
       item.innerHTML='<span>'+esc(opcao.v)+' '+opcao.e+'</span><span class="check">✓</span>';
       item.addEventListener('click',function(){
-        lista.querySelectorAll('.opcao').forEach(o=>o.classList.remove('marcada'));
-        item.classList.add('marcada');respostas[qi]=oi;atualizar();
+        if(respostas[qi].has(oi)){respostas[qi].delete(oi);item.classList.remove('marcada');}
+        else{respostas[qi].add(oi);item.classList.add('marcada');}
+        atualizar();
       });
       lista.appendChild(item);
     });
@@ -530,10 +552,11 @@ if(!criador){
   const dia=$('dia'),hora=$('hora'),erro=$('erro'),nomeEl=$('r-nome');
   function hojeISO(){const a=new Date(),pad=n=>String(n).padStart(2,'0');return a.getFullYear()+'-'+pad(a.getMonth()+1)+'-'+pad(a.getDate());}
   dia.min=hojeISO();
-  function completo(){return respostas.every(r=>r!==null);}
+  function completo(){return respostas.every(r=>r.size>0);}
+  function respostasLista(){return respostas.map(r=>Array.from(r).sort((a,b)=>a-b));}
   function problemaAtual(){
     if(!nomeEl.value.trim())return'Coloca teu nome pra eu saber quem respondeu 🙋';
-    if(!completo())return'Responde todas as perguntinhas do quiz 🧪 ('+respostas.filter(r=>r!==null).length+' de '+perguntas.length+')';
+    if(!completo())return'Responde todas as perguntinhas do quiz 🧪 ('+respostas.filter(r=>r.size).length+' de '+perguntas.length+')';
     if(dia.value&&dia.value<hojeISO())return'Essa data já passou 📅 Escolhe hoje ou um dia depois ❤️';
     if(dia.value&&!hora.value)return'Escolhe o horário desse dia ⏰';
     if(hora.value&&!dia.value)return'Escolhe o dia desse horário 📅';
@@ -546,8 +569,8 @@ if(!criador){
   }
   function atualizar(){
     dia.min=hojeISO();
-    const pct=CA.compatibilidade(criador,respostas);
-    const respondidas=respostas.filter(r=>r!==null).length;
+    const pct=CA.compatibilidade(criador,respostasLista());
+    const respondidas=respostas.filter(r=>r.size).length;
     $('compatPct').textContent=pct+'%';
     $('compatBar').style.width=pct+'%';
     const cm=$('compatMsg');
@@ -576,9 +599,9 @@ if(!criador){
     atualizar();
     const problema=problemaAtual();
     if(problema){erro.textContent=problema;erro.scrollIntoView({behavior:'smooth',block:'center'});return;}
-    const pct=CA.compatibilidade(criador,respostas);
+    const pct=CA.compatibilidade(criador,respostasLista());
     const dataBR=dia.value?dia.value.split('-').reverse().join('/'):'';
-    const texto=CA.mensagemWhats(criador,nomeEl.value.trim(),pct,respostas,role,dataBR,hora.value);
+    const texto=CA.mensagemWhats(criador,nomeEl.value.trim(),pct,respostasLista(),role,dataBR,hora.value);
     window.open('https://wa.me/'+criador.whatsapp+'?text='+encodeURIComponent(texto),'_blank','noopener');
   });
 }
