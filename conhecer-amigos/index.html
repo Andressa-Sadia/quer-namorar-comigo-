@@ -47,7 +47,12 @@ footer a{color:var(--blue-light)}
 .opcao{align-items:center;cursor:pointer;min-height:44px}.opcao.marcada{border-color:var(--accent);background:rgba(225,29,46,.10)}
 .opcao .check{margin-left:auto;color:var(--accent);font-weight:800;visibility:hidden;flex:0 0 auto}
 .opcao.marcada .check{visibility:visible}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.6rem}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.6rem;margin-bottom:.6rem}
+.fields>*{min-width:0}
+.fields input{max-width:100%}
+.fields input.invalido{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.quando-erro{display:none;text-align:center;font-size:.78rem;color:#fda4af;min-height:1.25rem;margin-bottom:.75rem;font-weight:700;line-height:1.4}
+.quando-erro.on{display:block}
 .field{margin-bottom:.8rem}
 .field label,.fields label{font-size:.7rem;color:var(--muted);font-weight:700;text-transform:uppercase;display:flex;flex-direction:column;gap:.35rem;min-width:0}
 .field input,.field textarea,.fields input{background:var(--elev);border:1px solid var(--border);border-radius:.8rem;color:var(--text);font-family:inherit;font-size:1rem;padding:.65rem .7rem;color-scheme:dark;width:100%;min-height:48px;min-width:0}
@@ -203,6 +208,7 @@ footer a{color:var(--blue-light)}
     <label>📅 Dia (opcional)<input type="date" id="dia" /></label>
     <label>⏰ Horário<input type="time" id="hora" /></label>
   </div>
+  <p id="quando-erro" class="quando-erro" role="alert" aria-live="polite"></p>
 
   <div>
     <div class="row"><span style="color:var(--muted)">🙋 Quem respondeu</span><strong id="resumo-nome">—</strong></div>
@@ -357,6 +363,26 @@ function veredito(pct,completo){
   if(pct>=60)return{titulo:'Veredito: tem química aí ✨',texto:'Nem tudo igual, mas o suficiente pra deixar a curiosidade acesa.'};
   return{titulo:'Veredito: opostos que se atraem ✨',texto:'A gente é diferente em umas coisas, e é justamente isso que deixa tudo curioso.'};
 }
+function validarQuando(dia,hora,agora){
+  var agoraD=agora?new Date(agora):new Date();
+  dia=String(dia||'').trim();hora=String(hora||'').trim();
+  if(!dia&&!hora)return'';
+  if(!dia&&hora)return'Escolhe o dia desse horário 📅';
+  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(dia);
+  if(!m)return'Essa data não existe 🤔 Escolhe uma data válida 📅';
+  var ano=+m[1],mes=+m[2],diaMes=+m[3];
+  if(ano<agoraD.getFullYear())return'Esse ano aí não vale 😅 Escolhe uma data de hoje pra frente 📅';
+  var data=new Date(ano,mes-1,diaMes);
+  if(data.getFullYear()!==ano||data.getMonth()!==mes-1||data.getDate()!==diaMes)return'Essa data não existe 🤔 Escolhe uma data válida 📅';
+  var hoje=new Date(agoraD.getFullYear(),agoraD.getMonth(),agoraD.getDate());
+  if(data<hoje)return'Essa data já passou 📅 Escolhe hoje ou um dia depois ❤️';
+  if(!hora)return'Escolhe o horário desse dia ⏰';
+  var hm=/^(\d{2}):(\d{2})$/.exec(hora);
+  if(!hm||+hm[1]>23||+hm[2]>59)return'Esse horário não existe 🤔 Escolhe um horário válido ⏰';
+  var quando=new Date(ano,mes-1,diaMes,+hm[1],+hm[2]);
+  if(quando<=agoraD)return'Esse dia/horário já passou ⏰ Escolhe um horário depois de agora ❤️';
+  return'';
+}
 function mensagemWhats(criador,quem,pct,respostas,role,dataBR,hora){
   var linhas=['Oi, '+criador.nome+'! Sou '+quem+' 😊','Respondi teu Formulário Oficial de Interesse ✨','','❤️ Compatibilidade: '+pct+'%','','🧪 Minhas respostas:'];
   respostas.forEach(function(r,idx){
@@ -369,7 +395,7 @@ function mensagemWhats(criador,quem,pct,respostas,role,dataBR,hora){
   linhas.push('','Bora se conhecer? ✨');
   return linhas.join('\n');
 }
-global.ConhecerAmigos={CATEGORIAS:CATEGORIAS,ROLES:ROLES,normalizarZap:normalizarZap,encodeCriador:encodeCriador,decodeCriador:decodeCriador,gerarQuiz:gerarQuiz,pontosResposta:pontosResposta,compatibilidade:compatibilidade,veredito:veredito,mensagemWhats:mensagemWhats};
+global.ConhecerAmigos={CATEGORIAS:CATEGORIAS,ROLES:ROLES,normalizarZap:normalizarZap,encodeCriador:encodeCriador,decodeCriador:decodeCriador,gerarQuiz:gerarQuiz,pontosResposta:pontosResposta,compatibilidade:compatibilidade,veredito:veredito,validarQuando:validarQuando,mensagemWhats:mensagemWhats};
 })(typeof window!=='undefined'?window:globalThis);
 </script>
 
@@ -549,23 +575,16 @@ if(!criador){
     rolesEl.appendChild(item);
   });
 
-  const dia=$('dia'),hora=$('hora'),erro=$('erro'),nomeEl=$('r-nome');
+  const dia=$('dia'),hora=$('hora'),erro=$('erro'),nomeEl=$('r-nome'),quandoErro=$('quando-erro');
   function hojeISO(){const a=new Date(),pad=n=>String(n).padStart(2,'0');return a.getFullYear()+'-'+pad(a.getMonth()+1)+'-'+pad(a.getDate());}
   dia.min=hojeISO();
   function completo(){return respostas.every(r=>r.size>0);}
   function respostasLista(){return respostas.map(r=>Array.from(r).sort((a,b)=>a-b));}
+  function problemaQuando(){return CA.validarQuando(dia.value,hora.value,new Date());}
   function problemaAtual(){
     if(!nomeEl.value.trim())return'Coloca teu nome pra eu saber quem respondeu 🙋';
     if(!completo())return'Responde todas as perguntinhas do quiz 🧪 ('+respostas.filter(r=>r.size).length+' de '+perguntas.length+')';
-    if(dia.value&&dia.value<hojeISO())return'Essa data já passou 📅 Escolhe hoje ou um dia depois ❤️';
-    if(dia.value&&!hora.value)return'Escolhe o horário desse dia ⏰';
-    if(hora.value&&!dia.value)return'Escolhe o dia desse horário 📅';
-    if(dia.value&&hora.value){
-      const q=new Date(dia.value+'T'+hora.value);
-      if(isNaN(q))return'Essa data não existe 🤔';
-      if(q<=new Date())return'Esse dia/horário já passou ⏰ Escolhe um horário depois de agora ❤️';
-    }
-    return'';
+    return problemaQuando();
   }
   function atualizar(){
     dia.min=hojeISO();
@@ -585,20 +604,30 @@ if(!criador){
     $('resumo-nome').textContent=nomeEl.value.trim()||'—';
     $('resumo-compat').textContent=respondidas?pct+'%':'—';
     $('resumo-role').textContent=role||'—';
+    const problemaData=problemaQuando();
+    quandoErro.textContent=problemaData;
+    quandoErro.classList.toggle('on',!!problemaData);
+    dia.classList.toggle('invalido',!!problemaData&&!!dia.value);
+    hora.classList.toggle('invalido',!!problemaData&&!!hora.value);
+    dia.setAttribute('aria-invalid',problemaData&&dia.value?'true':'false');
+    hora.setAttribute('aria-invalid',problemaData&&hora.value?'true':'false');
     let quando='—';
-    if(dia.value){quando=dia.value.split('-').reverse().join('/');if(hora.value)quando+=' às '+hora.value;}
+    if(problemaData&&(dia.value||hora.value))quando='Data inválida ⚠️';
+    else if(dia.value){quando=dia.value.split('-').reverse().join('/');if(hora.value)quando+=' às '+hora.value;}
     $('resumo-quando').textContent=quando;
     erro.textContent=problemaAtual()||'Tudo pronto! É só confirmar 👇';
   }
   nomeEl.addEventListener('input',atualizar);
   dia.addEventListener('input',atualizar);
+  dia.addEventListener('change',atualizar);
   hora.addEventListener('input',atualizar);
+  hora.addEventListener('change',atualizar);
   atualizar();
 
   $('zap').addEventListener('click',function(){
     atualizar();
     const problema=problemaAtual();
-    if(problema){erro.textContent=problema;erro.scrollIntoView({behavior:'smooth',block:'center'});return;}
+    if(problema){erro.textContent=problema;const alvo=problemaQuando()?dia:erro;alvo.scrollIntoView({behavior:'smooth',block:'center'});if(problemaQuando())dia.focus({preventScroll:true});return;}
     const pct=CA.compatibilidade(criador,respostasLista());
     const dataBR=dia.value?dia.value.split('-').reverse().join('/'):'';
     const texto=CA.mensagemWhats(criador,nomeEl.value.trim(),pct,respostasLista(),role,dataBR,hora.value);
