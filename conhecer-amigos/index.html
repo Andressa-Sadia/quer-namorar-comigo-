@@ -189,7 +189,7 @@ input.invalido{border-color:var(--accent)!important;box-shadow:0 0 0 1px var(--a
   <div class="icon">🧪</div>
   <div class="tag">Teste oficial de compatibilidade</div>
   <h1>Responde aí, sem pensar muito 😌</h1>
-  <p class="sub">Não tem resposta errada — e pode marcar mais de uma em cada pergunta. Só tem resposta que combina mais.</p>
+  <p class="sub">Não tem resposta errada — e pode marcar mais de uma em cada pergunta. Marcar mais nunca diminui a compatibilidade.</p>
 
   <div class="field">
     <label>🙋 Teu nome<input id="r-nome" type="text" maxlength="40" autocomplete="name" placeholder="Pra eu saber quem respondeu" /></label>
@@ -353,16 +353,14 @@ function gerarQuiz(criador){
 function pontosResposta(catIdx,preferidas,respostas){
   var pref=comoLista(preferidas),resp=comoLista(respostas);
   if(!resp.length||!pref.length)return 0;
-  var comuns=resp.filter(function(r){return pref.indexOf(r)!==-1;}).length;
-  if(comuns){
-    if(comuns===pref.length&&resp.length===pref.length)return 20;
-    return 16+4*(comuns/Math.max(pref.length,resp.length));
-  }
+  /* Pontua pela melhor opção marcada: marcar opções extras nunca reduz. */
   var cat=CATEGORIAS[catIdx];
-  var mesmaVibe=resp.some(function(r){
-    return cat.opcoes[r]&&pref.some(function(p){return cat.opcoes[p]&&cat.opcoes[r].tag===cat.opcoes[p].tag;});
+  var melhor=8;
+  resp.forEach(function(r){
+    if(pref.indexOf(r)!==-1)melhor=Math.max(melhor,20);
+    else if(cat.opcoes[r]&&pref.some(function(p){return cat.opcoes[p]&&cat.opcoes[r].tag===cat.opcoes[p].tag;}))melhor=Math.max(melhor,14);
   });
-  return mesmaVibe?14:8;
+  return melhor;
 }
 function compatibilidade(criador,respostas){
   var total=CATEGORIAS.length*20,pontos=0;
