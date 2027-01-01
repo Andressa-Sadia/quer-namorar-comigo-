@@ -58,7 +58,16 @@ footer a{color:var(--blue-light)}
 .field input,.field textarea,.fields input{background:var(--elev);border:1px solid var(--border);border-radius:.8rem;color:var(--text);font-family:inherit;font-size:1rem;padding:.65rem .7rem;color-scheme:dark;width:100%;min-height:48px;min-width:0}
 .field textarea{min-height:5.2rem;resize:vertical;line-height:1.45;text-transform:none}
 .field .hint{font-size:.72rem;color:var(--muted);text-transform:none;font-weight:500;line-height:1.4}
-.erro{text-align:center;font-size:.78rem;color:var(--muted);min-height:1.25rem;margin-bottom:.75rem;font-weight:500}
+.erro{text-align:center;font-size:.82rem;color:var(--muted);min-height:1.25rem;margin-bottom:.75rem;font-weight:600;line-height:1.45}
+.erro.alerta{display:block;color:#fff;background:rgba(225,29,46,.16);border:1px solid var(--accent);border-radius:.85rem;padding:.75rem .85rem;font-weight:800}
+.erro.ok{color:#86efac}
+@keyframes treme{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.treme{animation:treme .28s ease 2}
+.pergunta.faltando{outline:2px solid var(--accent);outline-offset:6px;border-radius:.8rem}
+input.invalido{border-color:var(--accent)!important;box-shadow:0 0 0 1px var(--accent)}
+.zap-fallback{display:none;margin-top:.75rem;text-align:center}
+.zap-fallback.on{display:block}
+.zap-fallback p{font-size:.8rem;color:var(--muted);margin-bottom:.55rem;line-height:1.45}
 .btn-zap{display:block;width:100%;text-align:center;text-decoration:none;background:var(--accent);color:#fff;padding:1.05rem 1.2rem;border:none;cursor:pointer;font-family:inherit;border-radius:.9rem;font-size:1rem;font-weight:800;box-shadow:0 10px 24px rgba(225,29,46,.35);min-height:48px}
 .btn-zap:active{transform:scale(.99)}
 .btn-sec{display:block;width:100%;text-align:center;background:var(--elev);color:var(--text);border:1px solid var(--border);padding:.9rem 1rem;border-radius:.9rem;font-family:inherit;font-size:.9rem;font-weight:800;cursor:pointer;min-height:48px;margin-top:.6rem;text-decoration:none}
@@ -228,8 +237,12 @@ footer a{color:var(--blue-light)}
   </div>
 
   <div class="stamp"><strong>✨ Agora é só mandar as respostas!</strong><br /><span style="color:var(--muted)">(Spoiler: já tô torcendo pelo veredito 😊)</span></div>
-  <p id="erro" class="erro" style="margin-top:.9rem;">Coloca teu nome e responde o quiz ❤️</p>
+  <p id="erro" class="erro" style="margin-top:.9rem;" role="alert" aria-live="assertive">Coloca teu nome e responde o quiz ❤️</p>
   <button id="zap" type="button" class="btn-zap">Confirmar no WhatsApp 💌</button>
+  <div id="zap-fallback" class="zap-fallback">
+    <p id="zap-fallback-texto">Se o WhatsApp não abriu sozinho, toca no botão abaixo 👇</p>
+    <a id="zap-link" class="btn-sec" href="#" target="_blank" rel="noopener">Abrir WhatsApp 💬</a>
+  </div>
   <button id="back" type="button" class="btn-back">← Voltar pro começo</button>
 </section>
 
@@ -395,7 +408,8 @@ function mensagemWhats(criador,quem,pct,respostas,role,dataBR,hora){
   linhas.push('','Bora se conhecer? ✨');
   return linhas.join('\n');
 }
-global.ConhecerAmigos={CATEGORIAS:CATEGORIAS,ROLES:ROLES,normalizarZap:normalizarZap,encodeCriador:encodeCriador,decodeCriador:decodeCriador,gerarQuiz:gerarQuiz,pontosResposta:pontosResposta,compatibilidade:compatibilidade,veredito:veredito,validarQuando:validarQuando,mensagemWhats:mensagemWhats};
+function linkWhats(criador,texto){return'https://wa.me/'+criador.whatsapp+'?text='+encodeURIComponent(texto);}
+global.ConhecerAmigos={CATEGORIAS:CATEGORIAS,ROLES:ROLES,normalizarZap:normalizarZap,encodeCriador:encodeCriador,decodeCriador:decodeCriador,gerarQuiz:gerarQuiz,pontosResposta:pontosResposta,compatibilidade:compatibilidade,veredito:veredito,validarQuando:validarQuando,mensagemWhats:mensagemWhats,linkWhats:linkWhats};
 })(typeof window!=='undefined'?window:globalThis);
 </script>
 
@@ -543,7 +557,7 @@ if(!criador){
   const respostas=perguntas.map(()=>new Set());
   const quizEl=$('quiz');
   perguntas.forEach(function(pergunta,qi){
-    const wrap=document.createElement('div');wrap.className='pergunta';
+    const wrap=document.createElement('div');wrap.className='pergunta';wrap.id='pergunta-'+qi;
     const head=document.createElement('div');head.className='list-head';
     head.innerHTML='<span>'+esc(pergunta.pergunta)+'</span><span style="color:var(--accent)">'+(qi+1)+'/'+perguntas.length+'</span>';
     wrap.appendChild(head);
@@ -576,16 +590,23 @@ if(!criador){
   });
 
   const dia=$('dia'),hora=$('hora'),erro=$('erro'),nomeEl=$('r-nome'),quandoErro=$('quando-erro');
+  let tentouEnviar=false;
   function hojeISO(){const a=new Date(),pad=n=>String(n).padStart(2,'0');return a.getFullYear()+'-'+pad(a.getMonth()+1)+'-'+pad(a.getDate());}
   dia.min=hojeISO();
   function completo(){return respostas.every(r=>r.size>0);}
   function respostasLista(){return respostas.map(r=>Array.from(r).sort((a,b)=>a-b));}
   function problemaQuando(){return CA.validarQuando(dia.value,hora.value,new Date());}
-  function problemaAtual(){
-    if(!nomeEl.value.trim())return'Coloca teu nome pra eu saber quem respondeu 🙋';
-    if(!completo())return'Responde todas as perguntinhas do quiz 🧪 ('+respostas.filter(r=>r.size).length+' de '+perguntas.length+')';
-    return problemaQuando();
+  function problemaInfo(){
+    if(!nomeEl.value.trim())return{msg:'Falta teu nome 🙋 Coloca lá em cima pra eu saber quem respondeu.',alvo:nomeEl};
+    if(!completo()){
+      const falta=respostas.findIndex(r=>!r.size);
+      return{msg:'Falta responder a pergunta '+(falta+1)+' do quiz 🧪 ('+respostas.filter(r=>r.size).length+' de '+perguntas.length+' respondidas)',alvo:$('pergunta-'+falta)};
+    }
+    const pq=problemaQuando();
+    if(pq)return{msg:pq+' Corrige a data/horário pra conseguir enviar.',alvo:dia.value?dia:hora};
+    return null;
   }
+  function problemaAtual(){const p=problemaInfo();return p?p.msg:'';}
   function atualizar(){
     dia.min=hojeISO();
     const pct=CA.compatibilidade(criador,respostasLista());
@@ -615,7 +636,12 @@ if(!criador){
     if(problemaData&&(dia.value||hora.value))quando='Data inválida ⚠️';
     else if(dia.value){quando=dia.value.split('-').reverse().join('/');if(hora.value)quando+=' às '+hora.value;}
     $('resumo-quando').textContent=quando;
-    erro.textContent=problemaAtual()||'Tudo pronto! É só confirmar 👇';
+    const prob=problemaInfo();
+    erro.textContent=prob?('⚠️ '+prob.msg):'Tudo pronto! É só confirmar 👇';
+    erro.classList.toggle('alerta',!!prob);
+    erro.classList.toggle('ok',!prob);
+    nomeEl.classList.toggle('invalido',tentouEnviar&&!nomeEl.value.trim());
+    perguntas.forEach(function(_,qi){const w=$('pergunta-'+qi);if(w)w.classList.toggle('faltando',tentouEnviar&&!respostas[qi].size);});
   }
   nomeEl.addEventListener('input',atualizar);
   dia.addEventListener('input',atualizar);
@@ -625,13 +651,34 @@ if(!criador){
   atualizar();
 
   $('zap').addEventListener('click',function(){
+    tentouEnviar=true;
     atualizar();
-    const problema=problemaAtual();
-    if(problema){erro.textContent=problema;const alvo=problemaQuando()?dia:erro;alvo.scrollIntoView({behavior:'smooth',block:'center'});if(problemaQuando())dia.focus({preventScroll:true});return;}
+    const prob=problemaInfo();
+    if(prob){
+      erro.textContent='⚠️ Não deu pra enviar ainda: '+prob.msg;
+      erro.classList.add('alerta');erro.classList.remove('ok');
+      erro.classList.remove('treme');void erro.offsetWidth;erro.classList.add('treme');
+      $('zap-fallback').classList.remove('on');
+      erro.scrollIntoView({behavior:'smooth',block:'center'});
+      setTimeout(function(){
+        if(prob.alvo){prob.alvo.scrollIntoView({behavior:'smooth',block:'center'});
+          if(prob.alvo.focus)setTimeout(()=>prob.alvo.focus({preventScroll:true}),450);}
+      },900);
+      return;
+    }
     const pct=CA.compatibilidade(criador,respostasLista());
     const dataBR=dia.value?dia.value.split('-').reverse().join('/'):'';
     const texto=CA.mensagemWhats(criador,nomeEl.value.trim(),pct,respostasLista(),role,dataBR,hora.value);
-    window.open('https://wa.me/'+criador.whatsapp+'?text='+encodeURIComponent(texto),'_blank','noopener');
+    const url=CA.linkWhats(criador,texto);
+    const link=$('zap-link');link.href=url;
+    $('zap-fallback').classList.add('on');
+    erro.textContent='Abrindo o WhatsApp… 💌 Se não abrir, usa o botão “Abrir WhatsApp” aqui embaixo.';
+    erro.classList.remove('alerta');erro.classList.add('ok');
+    const aberta=window.open(url,'_blank','noopener');
+    if(!aberta){
+      $('zap-fallback-texto').textContent='O navegador bloqueou a abertura automática 😅 Toca aqui pra abrir o WhatsApp 👇';
+      $('zap-fallback').scrollIntoView({behavior:'smooth',block:'center'});
+    }
   });
 }
 </script>
