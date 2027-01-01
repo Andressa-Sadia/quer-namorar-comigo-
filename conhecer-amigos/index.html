@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Cria o teu conhecer — Formulário Oficial de Interesse ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#050b1f;--card:#0b1736;--elev:#122452;--border:#27407c;--text:#eef4ff;--muted:#a9bde0;--accent:#e11d2e;--blue:#3b82f6;--blue-light:#93c5fd}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:radial-gradient(circle at 50% 0%,rgba(37,99,235,.28),transparent 65%),var(--bg);color:var(--text);min-height:100dvh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:max(1rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-right)) max(1rem,env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left));overflow-x:hidden}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.top-bar{font-size:.75rem;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.75rem;text-align:center}
+.card{width:100%;max-width:430px;background:var(--card);border:1px solid var(--border);border-radius:1.35rem;padding:1.6rem;box-shadow:0 24px 48px rgba(0,0,0,.45);position:relative;z-index:10;animation:pop .45s ease forwards}
+.hidden{display:none!important}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+.icon{width:3.4rem;height:3.4rem;margin:0 auto .75rem;border-radius:1rem;background:var(--elev);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.8rem;animation:float 3.8s ease-in-out infinite}
+h1{font-size:1.3rem;font-weight:800;text-align:center;margin-bottom:.5rem;overflow-wrap:anywhere}
+.sub{text-align:center;color:var(--muted);font-size:.86rem;line-height:1.5;margin-bottom:1.15rem;overflow-wrap:anywhere}
+.tag{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:700;text-align:center}
+.movie-box{background:var(--elev);border:1px solid var(--border);border-radius:1rem;padding:1rem;margin-bottom:1.15rem}
+.movie-head{display:flex;justify-content:space-between;align-items:flex-start;gap:.6rem;padding-bottom:.8rem;border-bottom:1px solid var(--border)}
+.title{font-size:1.15rem;font-weight:800;margin-top:.15rem;overflow-wrap:anywhere}
+.badge{font-size:.68rem;font-weight:600;padding:.25rem .5rem;border-radius:.4rem;background:var(--card);border:1px solid var(--border);color:var(--muted);white-space:nowrap}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;padding-top:.8rem;font-size:.8rem}
+.meta-lbl{color:var(--muted);font-size:.7rem}.meta-val{font-weight:700;overflow-wrap:anywhere}
+.list-head{display:flex;justify-content:space-between;gap:.6rem;font-size:.72rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:.55rem}
+.list{display:flex;flex-direction:column;gap:.45rem;margin-bottom:1rem}
+.item{display:flex;align-items:flex-start;gap:.6rem;padding:.6rem .7rem;border-radius:.8rem;background:var(--elev);border:1px solid var(--border);font-size:.78rem;line-height:1.4;overflow-wrap:anywhere}
+.dodge-msg{text-align:center;font-size:.78rem;color:var(--muted);min-height:1.25rem;margin-bottom:.75rem;font-weight:500}
+.arena{display:flex;align-items:center;justify-content:center;gap:.7rem;min-height:3.4rem;position:relative}
+.btn-yes{background:var(--accent);color:#fff;border:none;padding:.85rem 1.2rem;border-radius:.85rem;font-family:inherit;font-size:.86rem;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(225,29,46,.38);transition:transform .2s;z-index:10;min-height:48px}
+.btn-no{background:var(--elev);color:var(--muted);border:1px solid var(--border);padding:.85rem .9rem;border-radius:.85rem;font-family:inherit;font-size:.82rem;font-weight:600;cursor:pointer;transition:transform .22s cubic-bezier(.34,1.56,.64,1);touch-action:none;z-index:20;min-height:48px}
+.divider{border-bottom:2px dashed var(--border);margin:1rem -1.6rem}
+.row{display:flex;justify-content:space-between;gap:1rem;padding:.48rem 0;border-bottom:1px solid var(--border);font-size:.82rem}
+.row:last-child{border-bottom:none}.row strong{text-align:right;overflow-wrap:anywhere}
+.terms{margin-top:.9rem;padding:.9rem;border-radius:.85rem;background:var(--elev);border:1px solid var(--border);font-size:.75rem;line-height:1.5}
+.terms-title{font-weight:700;color:var(--accent);margin-bottom:.4rem}
+.terms ul{list-style:none;color:var(--muted);display:flex;flex-direction:column;gap:.38rem}
+.terms strong{color:var(--text)}
+.stamp{margin-top:.85rem;padding:.75rem;border-radius:.85rem;border:1px dashed var(--accent);background:rgba(225,29,46,.10);text-align:center;font-size:.78rem;line-height:1.4}
+.btn-back{display:block;width:100%;background:none;border:none;color:var(--muted);font-family:inherit;font-size:.75rem;margin-top:.7rem;cursor:pointer;min-height:44px}
+footer{font-size:.74rem;color:var(--muted);margin-top:1rem;text-align:center}
+footer a{color:var(--blue-light)}
+.opcao{align-items:center;cursor:pointer;min-height:44px}.opcao.marcada{border-color:var(--accent);background:rgba(225,29,46,.10)}
+.opcao .check{margin-left:auto;color:var(--accent);font-weight:800;visibility:hidden;flex:0 0 auto}
+.opcao.marcada .check{visibility:visible}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.6rem}
+.field{margin-bottom:.8rem}
+.field label,.fields label{font-size:.7rem;color:var(--muted);font-weight:700;text-transform:uppercase;display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.field input,.field textarea,.fields input{background:var(--elev);border:1px solid var(--border);border-radius:.8rem;color:var(--text);font-family:inherit;font-size:1rem;padding:.65rem .7rem;color-scheme:dark;width:100%;min-height:48px;min-width:0}
+.field textarea{min-height:5.2rem;resize:vertical;line-height:1.45;text-transform:none}
+.field .hint{font-size:.72rem;color:var(--muted);text-transform:none;font-weight:500;line-height:1.4}
+.erro{text-align:center;font-size:.78rem;color:var(--muted);min-height:1.25rem;margin-bottom:.75rem;font-weight:500}
+.btn-zap{display:block;width:100%;text-align:center;text-decoration:none;background:var(--accent);color:#fff;padding:1.05rem 1.2rem;border:none;cursor:pointer;font-family:inherit;border-radius:.9rem;font-size:1rem;font-weight:800;box-shadow:0 10px 24px rgba(225,29,46,.35);min-height:48px}
+.btn-zap:active{transform:scale(.99)}
+.btn-sec{display:block;width:100%;text-align:center;background:var(--elev);color:var(--text);border:1px solid var(--border);padding:.9rem 1rem;border-radius:.9rem;font-family:inherit;font-size:.9rem;font-weight:800;cursor:pointer;min-height:48px;margin-top:.6rem;text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1rem}
+.chip{padding:.55rem .8rem;border-radius:999px;background:var(--elev);border:1px solid var(--border);font-size:.78rem;font-weight:600;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font-family:inherit;color:var(--text)}
+.chip.marcada{border-color:var(--accent);background:rgba(225,29,46,.12);color:#fff}
+.player{width:100%;max-width:430px;background:var(--card);border:1px solid var(--border);border-radius:1rem;padding:.8rem 1rem;margin-bottom:.75rem;display:flex;align-items:center;gap:.8rem;position:relative;z-index:10;box-shadow:0 16px 32px rgba(0,0,0,.4)}
+.player-cover{width:2.6rem;height:2.6rem;border-radius:.75rem;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:1.3rem;background:linear-gradient(135deg,var(--blue),var(--accent))}
+.player-info{flex:1;min-width:0}.player-title{font-size:.85rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-sub{font-size:.72rem;color:var(--blue-light)}
+.player-btn{border:none;cursor:pointer;font-family:inherit;font-weight:800}
+#playBtn{width:3rem;height:3rem;border-radius:50%;background:var(--accent);color:#fff;font-size:1rem;box-shadow:0 8px 18px rgba(225,29,46,.4);flex:0 0 auto}
+#nextBtn{background:var(--elev);color:var(--text);border:1px solid var(--border);border-radius:.65rem;padding:.5rem .65rem;font-size:.72rem;flex:0 0 auto;min-height:44px}
+#ytAudio{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px;top:-9999px}
+.compat{background:var(--elev);border:1px solid var(--border);border-radius:1rem;padding:1rem;margin-bottom:1.15rem;position:sticky;top:.75rem;z-index:20}
+.compat-head{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.compat-pct{font-size:1.15rem;color:var(--text);font-weight:800}
+.bar{height:.7rem;background:var(--card);border:1px solid var(--border);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--accent));transition:width .45s ease}
+.compat-msg{font-size:.75rem;color:var(--blue-light);margin-top:.5rem;text-align:center}
+.pergunta{margin-bottom:1.1rem}
+.pergunta .list{margin-bottom:0}
+.veredito{text-align:center}
+.link-box{display:none;margin-top:1rem}
+.link-box.on{display:block}
+@media(max-width:380px){.card{padding:1.15rem}.fields{grid-template-columns:1fr 1fr;gap:.45rem}.divider{margin:1rem -1.15rem}}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<header class="top-bar">❤️ Formulário Oficial de Interesse ✨</header>
+
+<div class="player" aria-label="Player de música">
+  <div class="player-cover">🎵</div>
+  <div class="player-info">
+    <div id="trackTitle" class="player-title">Perfect — Ed Sheeran</div>
+    <div id="trackSub" class="player-sub">Toque no ▶ pra ouvir aqui mesmo 🎧</div>
+  </div>
+  <button id="nextBtn" class="player-btn" type="button">⏭ Trocar</button>
+  <button id="playBtn" class="player-btn" type="button" aria-label="Tocar música">▶</button>
+</div>
+<iframe id="ytAudio" title="Áudio" allow="autoplay; encrypted-media" aria-hidden="true" tabindex="-1"></iframe>
+
+<!-- CRIADOR -->
+<main id="criador" class="card hidden">
+  <div class="icon">✨</div>
+  <div class="tag">Versão para amigos • Quiz personalizável</div>
+  <h1>Cria o teu conhecer ❤️</h1>
+  <p class="sub">Coloca tuas informações e tuas preferências. A página gera um link com um quiz feito a partir do que tu gosta — quem responder descobre se combina contigo 😌</p>
+
+  <div class="field">
+    <label>🙋 Teu nome<input id="c-nome" type="text" maxlength="40" autocomplete="name" placeholder="Ex.: Ana" /></label>
+  </div>
+  <div class="fields">
+    <label>🎂 Idade<input id="c-idade" type="number" inputmode="numeric" min="18" max="99" placeholder="Ex.: 25" /></label>
+    <label>📍 Cidade (opcional)<input id="c-cidade" type="text" maxlength="40" placeholder="Ex.: Fortaleza" /></label>
+  </div>
+  <div class="field">
+    <label>📱 Teu WhatsApp (pra receber as respostas)<input id="c-zap" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ex.: 85 99999-9999" /></label>
+    <div class="hint">Só vai dentro do link que tu gerar. Nada é salvo em servidor.</div>
+  </div>
+  <div class="field">
+    <label>💬 Bio curta / o que tu gosta de fazer no tempo livre<textarea id="c-bio" maxlength="220" placeholder="Ex.: Academia cedinho, praia no domingo, série boa e conversa que vai além do “e aí, tudo bem?”"></textarea></label>
+  </div>
+  <div class="field">
+    <label>⭐ Gosto muito de… (opcional)<input id="c-gostos" type="text" maxlength="120" placeholder="Ex.: café, moto, livro bom e pôr do sol" /></label>
+  </div>
+
+  <div class="divider"></div>
+  <div class="tag">🧪 Tuas preferências de referência</div>
+  <p class="sub" style="margin-top:.4rem;">Escolhe 1 em cada. É disso que o quiz da outra pessoa vai nascer.</p>
+  <div id="c-prefs"></div>
+
+  <p id="c-erro" class="erro">Preenche nome, idade, WhatsApp e as preferências ❤️</p>
+  <button id="c-gerar" type="button" class="btn-zap">Gerar meu link ✨</button>
+
+  <div id="c-linkbox" class="link-box">
+    <div class="stamp"><strong>🎉 Teu link tá pronto!</strong><br /><span style="color:var(--muted)">Manda pra pessoa e espera o veredito 😊</span></div>
+    <div class="field" style="margin-top:.9rem;">
+      <label>🔗 Teu link<input id="c-link" type="text" readonly /></label>
+    </div>
+    <button id="c-copiar" type="button" class="btn-zap">Copiar link 📋</button>
+    <a id="c-previa" class="btn-sec" href="#" target="_blank" rel="noopener">Ver prévia 👀</a>
+  </div>
+</main>
+
+<!-- RESPONDER: INTRO -->
+<main id="intro" class="card hidden">
+  <div class="icon">👀</div>
+  <div class="tag">Investigação oficial • Sem pressão</div>
+  <h1 id="i-titulo">Oi… posso te conhecer? ✨</h1>
+  <p class="sub" id="i-sub">Fiz um formulário oficial, rápido e engraçado, pra descobrir se a gente combina 😌</p>
+
+  <div class="movie-box">
+    <div class="movie-head">
+      <div><div class="tag">📋 Formulário Oficial</div><div class="title" id="i-nome">De interesse</div></div>
+      <span class="badge">Quiz / Comédia</span>
+    </div>
+    <div class="meta">
+      <div><div class="meta-lbl">🎂 Idade</div><div class="meta-val" id="i-idade">—</div></div>
+      <div><div class="meta-lbl">📍 Cidade</div><div class="meta-val" id="i-cidade">—</div></div>
+      <div><div class="meta-lbl">❤️ Status</div><div class="meta-val">Tô afim de te conhecer</div></div>
+      <div><div class="meta-lbl">⏰ Duração</div><div class="meta-val">2 minutinhos</div></div>
+    </div>
+  </div>
+
+  <div class="list-head"><span>✨ Um pouquinho de mim:</span><span style="color:var(--accent)">spoilers</span></div>
+  <div class="list" id="i-spoilers"></div>
+
+  <p id="msg" class="dodge-msg">Topa responder e descobrir nossa compatibilidade? 👇</p>
+  <div class="arena">
+    <button id="yes" type="button" class="btn-yes">Bora! ❤️</button>
+    <button id="no" type="button" class="btn-no">Não 🙈</button>
+  </div>
+</main>
+
+<!-- RESPONDER: QUIZ -->
+<section id="quizStep" class="card hidden">
+  <div class="icon">🧪</div>
+  <div class="tag">Teste oficial de compatibilidade</div>
+  <h1>Responde aí, sem pensar muito 😌</h1>
+  <p class="sub">Não tem resposta errada. Só tem resposta que combina mais.</p>
+
+  <div class="field">
+    <label>🙋 Teu nome<input id="r-nome" type="text" maxlength="40" autocomplete="name" placeholder="Pra eu saber quem respondeu" /></label>
+  </div>
+
+  <div class="compat">
+    <div class="compat-head"><span>❤️ Compatibilidade</span><span class="compat-pct" id="compatPct">0%</span></div>
+    <div class="bar"><div class="bar-fill" id="compatBar"></div></div>
+    <div class="compat-msg" id="compatMsg">Responde a primeira pra barra acordar 👀</div>
+  </div>
+
+  <div id="quiz"></div>
+
+  <div class="divider"></div>
+  <div class="veredito">
+    <div class="tag">⚖️ Veredito provisório</div>
+    <h1 id="vereditoTitulo" style="margin-top:.35rem;">Aguardando as respostas…</h1>
+    <p class="sub" id="vereditoTexto">Quando terminar o quiz, o tribunal do coração se pronuncia.</p>
+  </div>
+
+  <div class="list-head"><span>🎬 Primeiro rolê, se rolar:</span><span style="color:var(--accent)">opcional</span></div>
+  <div class="list" id="roles"></div>
+
+  <div class="fields">
+    <label>📅 Dia (opcional)<input type="date" id="dia" /></label>
+    <label>⏰ Horário<input type="time" id="hora" /></label>
+  </div>
+
+  <div>
+    <div class="row"><span style="color:var(--muted)">🙋 Quem respondeu</span><strong id="resumo-nome">—</strong></div>
+    <div class="row"><span style="color:var(--muted)">❤️ Compatibilidade</span><strong id="resumo-compat">—</strong></div>
+    <div class="row"><span style="color:var(--muted)">🎬 Primeiro rolê</span><strong id="resumo-role">—</strong></div>
+    <div class="row"><span style="color:var(--muted)">📅 Quando</span><strong id="resumo-quando">—</strong></div>
+  </div>
+
+  <div class="terms">
+    <div class="terms-title">📜 Letra miúda do interesse:</div>
+    <ul>
+      <li>• <strong>Cláusula da sinceridade:</strong> Responde do teu jeito — é assim que quero te conhecer.</li>
+      <li>• <strong>Cláusula do café:</strong> Se o papo for bom, o segundo café fica automaticamente liberado. ☕</li>
+      <li>• <strong>Cláusula do spoiler:</strong> Spoiler sem aviso é infração gravíssima. 📺</li>
+      <li>• <strong>Cláusula do coração:</strong> Compatibilidade alta não obriga nada… mas deixa tudo mais animado. ❤️</li>
+    </ul>
+  </div>
+
+  <div class="stamp"><strong>✨ Agora é só mandar as respostas!</strong><br /><span style="color:var(--muted)">(Spoiler: já tô torcendo pelo veredito 😊)</span></div>
+  <p id="erro" class="erro" style="margin-top:.9rem;">Coloca teu nome e responde o quiz ❤️</p>
+  <button id="zap" type="button" class="btn-zap">Confirmar no WhatsApp 💌</button>
+  <button id="back" type="button" class="btn-back">← Voltar pro começo</button>
+</section>
+
+<footer>Formulário Oficial de Interesse • O "não" está temporariamente indisponível ❤️<br /><a href="./" id="criarMeu">Quer criar o teu? ✨</a></footer>
+
+<script>
+/* Lógica pura (testável): categorias, link, quiz, compatibilidade e mensagem */
+(function(global){
+'use strict';
+var CATEGORIAS=[
+ {id:'role',titulo:'🎉 Tempo livre / rolê ideal',pergunta:'🎉 No tempo livre, teu rolê ideal é…',opcoes:[
+   {v:'Praia e ar livre',e:'🌊',tag:'rua'},
+   {v:'Café + conversa boa',e:'☕',tag:'calmo'},
+   {v:'Cinema ou série em casa',e:'🍿',tag:'casa'},
+   {v:'Treino / esporte',e:'💪',tag:'ativo'},
+   {v:'Sair pra dançar / festa',e:'🪩',tag:'rua'}]},
+ {id:'conversa',titulo:'💬 Vibe de conversa',pergunta:'💬 Conversa boa pra ti é…',opcoes:[
+   {v:'Profunda, que vai além do óbvio',e:'📚',tag:'profunda'},
+   {v:'Leve, com muita risada',e:'😂',tag:'leve'},
+   {v:'Áudio longo contando o dia',e:'🎙️',tag:'intima'},
+   {v:'Meme e figurinha o dia todo',e:'🤡',tag:'leve'},
+   {v:'Pouco papo, mais presença',e:'🤍',tag:'calmo'}]},
+ {id:'serie',titulo:'📺 Série / filme',pergunta:'📺 Pra assistir junto, tu escolhe…',opcoes:[
+   {v:'Suspense / investigação',e:'🕵️',tag:'tensao'},
+   {v:'Romance',e:'💌',tag:'romance'},
+   {v:'Comédia',e:'😂',tag:'leve'},
+   {v:'Drama que faz pensar',e:'🎭',tag:'profunda'},
+   {v:'Ação / aventura',e:'🔥',tag:'ativo'}]},
+ {id:'musica',titulo:'🎵 Música',pergunta:'🎵 Tua trilha sonora é…',opcoes:[
+   {v:'Sertanejo',e:'🤠',tag:'popular'},
+   {v:'MPB / acústico',e:'🎸',tag:'calmo'},
+   {v:'Pop',e:'🎤',tag:'popular'},
+   {v:'Rock',e:'🎸',tag:'ativo'},
+   {v:'Lo-fi / pra relaxar',e:'🎧',tag:'calmo'}]},
+ {id:'comida',titulo:'🍽️ Comida',pergunta:'🍽️ Primeiro lanche juntos: tu pede…',opcoes:[
+   {v:'Pizza',e:'🍕',tag:'classico'},
+   {v:'Hambúrguer',e:'🍔',tag:'classico'},
+   {v:'Sushi',e:'🍣',tag:'leve'},
+   {v:'Comida caseira / regional',e:'🍛',tag:'calmo'},
+   {v:'Açaí / sobremesa',e:'🍧',tag:'doce'}]},
+ {id:'fds',titulo:'🌅 Fim de semana',pergunta:'🌅 Teu fim de semana perfeito é…',opcoes:[
+   {v:'Acordar cedo e aproveitar o dia',e:'☀️',tag:'ativo'},
+   {v:'Dormir até tarde, sem pressa',e:'😴',tag:'casa'},
+   {v:'Maratona de série sem culpa',e:'📺',tag:'casa'},
+   {v:'Rolê com amigos',e:'🎉',tag:'rua'},
+   {v:'Um programa a dois, tranquilo',e:'❤️',tag:'calmo'}]},
+ {id:'lugar',titulo:'📍 Praia, cidade ou campo',pergunta:'📍 Pra fugir um pouquinho, tu vai pra…',opcoes:[
+   {v:'Praia',e:'🌊',tag:'rua'},
+   {v:'Cidade / shopping / cinema',e:'🏙️',tag:'rua'},
+   {v:'Campo / serra / natureza',e:'🌿',tag:'calmo'},
+   {v:'Casa, cobertor e série',e:'🛋️',tag:'casa'},
+   {v:'Qualquer lugar, com a pessoa certa',e:'✨',tag:'romance'}]},
+ {id:'ritmo',titulo:'📱 Ritmo de conversa',pergunta:'📱 No WhatsApp, tu é do tipo…',opcoes:[
+   {v:'Responde rápido, conversa o dia todo',e:'⚡',tag:'intima'},
+   {v:'Responde quando dá, sem pressão',e:'😌',tag:'calmo'},
+   {v:'Áudio curto e figurinha',e:'🎙️',tag:'leve'},
+   {v:'Prefere ligar / chamada de vídeo',e:'📞',tag:'intima'},
+   {v:'Melhor conversar pessoalmente',e:'👀',tag:'presenca'}]}
+];
+var ROLES=[
+ {v:'Café + conversa boa',e:'☕',d:'Lanche, risada e papo sem pressa'},
+ {v:'Praia',e:'🌊',d:'Mar, sol e pé na areia'},
+ {v:'Cinema',e:'🎬',d:'Filme, pipoca e comentários depois'},
+ {v:'Maratona de série',e:'🍿',d:'Cobertor, besteiras e “só mais um episódio”'}
+];
+function normalizarZap(tel){
+  var d=String(tel||'').replace(/\D/g,'');
+  if(d.length===10||d.length===11)d='55'+d;
+  if(d.length<12||d.length>13)return'';
+  return d;
+}
+function encodeCriador(c){
+  var payload={n:c.nome,i:c.idade,c:c.cidade||'',w:c.whatsapp,b:c.bio||'',g:c.gostos||'',p:c.prefs};
+  var json=JSON.stringify(payload);
+  var b64=btoa(unescape(encodeURIComponent(json)));
+  return b64.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function decodeCriador(s){
+  try{
+    var b64=String(s||'').replace(/-/g,'+').replace(/_/g,'/');
+    while(b64.length%4)b64+='=';
+    var p=JSON.parse(decodeURIComponent(escape(atob(b64))));
+    if(!p||!p.n||!Array.isArray(p.p)||p.p.length!==CATEGORIAS.length)return null;
+    for(var k=0;k<CATEGORIAS.length;k++){
+      if(typeof p.p[k]!=='number'||p.p[k]<0||p.p[k]>=CATEGORIAS[k].opcoes.length)return null;
+    }
+    var zap=normalizarZap(p.w);
+    if(!zap)return null;
+    return{nome:String(p.n).slice(0,40),idade:p.i,cidade:String(p.c||'').slice(0,40),whatsapp:zap,bio:String(p.b||'').slice(0,220),gostos:String(p.g||'').slice(0,120),prefs:p.p};
+  }catch(e){return null;}
+}
+function gerarQuiz(criador){
+  return CATEGORIAS.map(function(cat,idx){
+    return{id:cat.id,pergunta:cat.pergunta,opcoes:cat.opcoes,preferida:criador.prefs[idx]};
+  });
+}
+function pontosResposta(catIdx,preferida,resposta){
+  if(resposta===preferida)return 20;
+  var cat=CATEGORIAS[catIdx];
+  if(cat.opcoes[resposta]&&cat.opcoes[preferida]&&cat.opcoes[resposta].tag===cat.opcoes[preferida].tag)return 14;
+  return 8;
+}
+function compatibilidade(criador,respostas){
+  var total=CATEGORIAS.length*20,pontos=0;
+  respostas.forEach(function(r,idx){if(r!==null&&r!==undefined)pontos+=pontosResposta(idx,criador.prefs[idx],r);});
+  return Math.round((pontos/total)*100);
+}
+function veredito(pct,completo){
+  if(!completo)return{titulo:'Aguardando as respostas…',texto:'Quando terminar o quiz, o tribunal do coração se pronuncia.'};
+  if(pct>=90)return{titulo:'Veredito: combinamos demais! ❤️',texto:'O tribunal decidiu: esse primeiro rolê precisa acontecer.'};
+  if(pct>=75)return{titulo:'Veredito: deu match de verdade 👀',texto:'Temos muito em comum — e o que falta, a gente descobre conversando.'};
+  if(pct>=60)return{titulo:'Veredito: tem química aí ✨',texto:'Nem tudo igual, mas o suficiente pra deixar a curiosidade acesa.'};
+  return{titulo:'Veredito: opostos que se atraem ✨',texto:'A gente é diferente em umas coisas, e é justamente isso que deixa tudo curioso.'};
+}
+function mensagemWhats(criador,quem,pct,respostas,role,dataBR,hora){
+  var linhas=['Oi, '+criador.nome+'! Sou '+quem+' 😊','Respondi teu Formulário Oficial de Interesse ✨','','❤️ Compatibilidade: '+pct+'%','','🧪 Minhas respostas:'];
+  respostas.forEach(function(r,idx){
+    var cat=CATEGORIAS[idx],op=cat.opcoes[r];
+    linhas.push('- '+cat.titulo.replace(/^[^\s]+\s/,'')+': '+op.v+' '+op.e);
+  });
+  if(role)linhas.push('','🎬 Primeiro rolê: '+role);
+  if(dataBR)linhas.push('📅 Dia: '+dataBR+(hora?' às '+hora:''));
+  linhas.push('','Bora se conhecer? ✨');
+  return linhas.join('\n');
+}
+global.ConhecerAmigos={CATEGORIAS:CATEGORIAS,ROLES:ROLES,normalizarZap:normalizarZap,encodeCriador:encodeCriador,decodeCriador:decodeCriador,gerarQuiz:gerarQuiz,pontosResposta:pontosResposta,compatibilidade:compatibilidade,veredito:veredito,mensagemWhats:mensagemWhats};
+})(typeof window!=='undefined'?window:globalThis);
+</script>
+
+<script>
+const CA=window.ConhecerAmigos;
+const $=id=>document.getElementById(id);
+function esc(t){return String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+// Player só de áudio (sem vídeo visível)
+const tracks=[
+  {id:'2Vv-BfVoq4g',title:'Perfect — Ed Sheeran'},
+  {id:'yC9_k_0vm48',title:'Sertanejo romântico (ao vivo)'},
+  {id:'MWh78SM5G7k',title:'Oceano — Djavan'},
+  {id:'450p7goxZqg',title:'All of Me — John Legend'},
+  {id:'2I0oTDf6GR4',title:'Lo-fi romântico'}
+];
+let trackIdx=0,playing=false,loaded=false;
+const yt=$('ytAudio'),playBtn=$('playBtn'),nextBtn=$('nextBtn'),trackTitle=$('trackTitle'),trackSub=$('trackSub');
+function ytCmd(func){if(yt.contentWindow)yt.contentWindow.postMessage(JSON.stringify({event:'command',func:func,args:[]}),'*');}
+function loadTrack(autoplay){yt.src='https://www.youtube-nocookie.com/embed/'+tracks[trackIdx].id+'?autoplay='+(autoplay?1:0)+'&playsinline=1&enablejsapi=1&controls=0';loaded=true;}
+function updatePlayer(){trackTitle.textContent=tracks[trackIdx].title;playBtn.textContent=playing?'⏸':'▶';trackSub.textContent=playing?'Tocando aqui mesmo 🎧':'Toque no ▶ pra ouvir aqui mesmo 🎧';}
+playBtn.addEventListener('click',function(){
+  if(!loaded){loadTrack(true);playing=true;}
+  else if(playing){ytCmd('pauseVideo');playing=false;}
+  else{ytCmd('playVideo');playing=true;}
+  updatePlayer();
+});
+nextBtn.addEventListener('click',function(){trackIdx=(trackIdx+1)%tracks.length;if(loaded)loadTrack(playing);updatePlayer();});
+updatePlayer();
+
+// Confete
+const canvas=$('confetti'),ctx=canvas.getContext('2d');let parts=[];
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight;}
+addEventListener('resize',resize);resize();
+function boom(){
+  resize();
+  const cols=['#e11d2e','#2563eb','#93c5fd','#f8fafc','#fb7185'];
+  parts=Array.from({length:80},(_,i)=>({x:canvas.width/2+(Math.random()-.5)*100,y:canvas.height/2,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:Math.random()*7+4,c:cols[i%cols.length],r:Math.random()*360,vr:(Math.random()-.5)*10,a:1}));
+  requestAnimationFrame(tick);
+}
+function tick(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);let alive=false;
+  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.32;p.r+=p.vr;p.a-=.008;
+    if(p.a>0&&p.y<canvas.height+20){alive=true;ctx.save();ctx.globalAlpha=Math.max(0,p.a);ctx.translate(p.x,p.y);ctx.rotate(p.r*Math.PI/180);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.65);ctx.restore();}});
+  if(alive)requestAnimationFrame(tick);
+}
+
+// Quem é o criador desta URL?
+const params=new URLSearchParams(location.search);
+let codigo=params.get('c')||params.get('criador')||'';
+if(!codigo&&location.hash.length>1)codigo=new URLSearchParams(location.hash.slice(1)).get('c')||'';
+const criador=codigo?CA.decodeCriador(codigo):null;
+
+if(!criador){
+  /* ===== MODO CRIADOR ===== */
+  $('criador').classList.remove('hidden');
+  const prefsSel=new Array(CA.CATEGORIAS.length).fill(null);
+  const prefsEl=$('c-prefs');
+  CA.CATEGORIAS.forEach(function(cat,idx){
+    const wrap=document.createElement('div');wrap.className='pergunta';
+    const head=document.createElement('div');head.className='list-head';
+    head.innerHTML='<span>'+esc(cat.titulo)+'</span><span style="color:var(--accent)">'+(idx+1)+'/'+CA.CATEGORIAS.length+'</span>';
+    wrap.appendChild(head);
+    const chips=document.createElement('div');chips.className='chips';
+    cat.opcoes.forEach(function(op,oi){
+      const b=document.createElement('button');b.type='button';b.className='chip';
+      b.textContent=op.v+' '+op.e;
+      b.addEventListener('click',function(){
+        chips.querySelectorAll('.chip').forEach(c=>c.classList.remove('marcada'));
+        b.classList.add('marcada');prefsSel[idx]=oi;
+        $('c-erro').textContent='Escolhendo tuas preferências… '+(prefsSel.filter(x=>x!==null).length)+' de '+CA.CATEGORIAS.length+' ✨';
+      });
+      chips.appendChild(b);
+    });
+    wrap.appendChild(chips);prefsEl.appendChild(wrap);
+  });
+
+  $('c-gerar').addEventListener('click',function(){
+    const nome=$('c-nome').value.trim();
+    const idade=parseInt($('c-idade').value,10);
+    const zap=CA.normalizarZap($('c-zap').value);
+    const erro=$('c-erro');
+    function falha(m){erro.textContent=m;erro.scrollIntoView({behavior:'smooth',block:'center'});}
+    if(!nome)return falha('Coloca teu nome 🙋');
+    if(!idade||idade<18||idade>99)return falha('Coloca tua idade (18+) 🎂');
+    if(!zap)return falha('Confere teu WhatsApp com DDD 📱');
+    if(prefsSel.some(x=>x===null))return falha('Escolhe 1 preferência em cada categoria 🧪 ('+prefsSel.filter(x=>x!==null).length+' de '+CA.CATEGORIAS.length+')');
+    const dados={nome:nome,idade:idade,cidade:$('c-cidade').value.trim(),whatsapp:zap,bio:$('c-bio').value.trim(),gostos:$('c-gostos').value.trim(),prefs:prefsSel.slice()};
+    const link=location.origin+location.pathname+'?c='+CA.encodeCriador(dados);
+    $('c-link').value=link;
+    $('c-previa').href=link;
+    $('c-linkbox').classList.add('on');
+    erro.textContent='Pronto! Copia o link e manda pra pessoa ✨';
+    boom();
+    $('c-linkbox').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+
+  $('c-copiar').addEventListener('click',async function(){
+    const input=$('c-link');
+    try{await navigator.clipboard.writeText(input.value);$('c-copiar').textContent='Link copiado! ✅';}
+    catch(e){input.focus();input.select();document.execCommand('copy');$('c-copiar').textContent='Link copiado! ✅';}
+    setTimeout(()=>{$('c-copiar').textContent='Copiar link 📋';},2500);
+  });
+}else{
+  /* ===== MODO RESPONDER ===== */
+  document.title='Posso te conhecer, '+criador.nome+'? ✨';
+  $('intro').classList.remove('hidden');
+  $('i-titulo').textContent='Oi… posso te conhecer, '+criador.nome+'? ✨';
+  $('i-nome').textContent='De interesse — '+criador.nome;
+  $('i-idade').textContent=criador.idade?criador.idade+' anos':'—';
+  $('i-cidade').textContent=criador.cidade||'—';
+  if(criador.bio)$('i-sub').textContent=criador.bio;
+  const spoilers=$('i-spoilers');
+  const itens=[];
+  if(criador.gostos)itens.push('<strong>Gosto muito de:</strong> '+esc(criador.gostos)+' ⭐');
+  criador.prefs.slice(0,3).forEach(function(p,idx){
+    const cat=CA.CATEGORIAS[idx],op=cat.opcoes[p];
+    itens.push('<strong>'+esc(cat.titulo.replace(/^[^\s]+\s/,''))+':</strong> '+esc(op.v)+' '+op.e);
+  });
+  if(!itens.length)itens.push('<strong>Curiosidade oficial:</strong> quero saber se a gente combina 👀');
+  spoilers.innerHTML=itens.map(t=>'<div class="item"><span>'+t+'</span></div>').join('');
+
+  // Botão que foge
+  let count=0;
+  const phrases=['Erro 403: esse botão não está funcionando hoje! 😌','Opa, escorregou! O botão certo é o vermelho 👉','Nem brinca! É só um quiz rapidinho ✨','Esse botão foi desativado por motivos de curiosidade 🙈❤️','Pode clicar no outro sem medo, prometo que é divertido! 😊'];
+  const labels=['Não 🙈','Será? 👀','Opa, errei! 🏃','Bloqueado! 😌','Aqui não! ✨','É sim! ❤️'];
+  const msg=$('msg'),yes=$('yes'),no=$('no');
+  function dodge(e){
+    if(e)e.preventDefault();count++;
+    msg.textContent=phrases[(count-1)%phrases.length];msg.style.color='var(--accent)';
+    no.textContent=labels[Math.min(count,labels.length-1)];
+    yes.style.transform='scale('+Math.min(1+count*.05,1.22)+')';
+    const x=(Math.random()*2-1)*55,y=(Math.random()*2-1)*50,r=(Math.random()*16-8).toFixed(1);
+    no.style.transform='translate('+x.toFixed(0)+'px,'+y.toFixed(0)+'px) rotate('+r+'deg)';
+  }
+  no.addEventListener('mouseenter',dodge);
+  no.addEventListener('touchstart',dodge,{passive:false});
+  no.addEventListener('click',dodge);
+  yes.addEventListener('click',function(){$('intro').classList.add('hidden');$('quizStep').classList.remove('hidden');boom();window.scrollTo({top:0,behavior:'smooth'});});
+  $('back').addEventListener('click',function(){$('quizStep').classList.add('hidden');$('intro').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});});
+
+  // Quiz gerado das preferências do criador
+  const perguntas=CA.gerarQuiz(criador);
+  const respostas=new Array(perguntas.length).fill(null);
+  const quizEl=$('quiz');
+  perguntas.forEach(function(pergunta,qi){
+    const wrap=document.createElement('div');wrap.className='pergunta';
+    const head=document.createElement('div');head.className='list-head';
+    head.innerHTML='<span>'+esc(pergunta.pergunta)+'</span><span style="color:var(--accent)">'+(qi+1)+'/'+perguntas.length+'</span>';
+    wrap.appendChild(head);
+    const lista=document.createElement('div');lista.className='list';
+    pergunta.opcoes.forEach(function(opcao,oi){
+      const item=document.createElement('div');item.className='item opcao';
+      item.innerHTML='<span>'+esc(opcao.v)+' '+opcao.e+'</span><span class="check">✓</span>';
+      item.addEventListener('click',function(){
+        lista.querySelectorAll('.opcao').forEach(o=>o.classList.remove('marcada'));
+        item.classList.add('marcada');respostas[qi]=oi;atualizar();
+      });
+      lista.appendChild(item);
+    });
+    wrap.appendChild(lista);quizEl.appendChild(wrap);
+  });
+
+  let role='';
+  const rolesEl=$('roles');
+  CA.ROLES.forEach(function(r){
+    const item=document.createElement('div');item.className='item opcao';
+    item.innerHTML='<span><strong>'+esc(r.v)+' '+r.e+'</strong><br /><span style="color:var(--muted)">'+esc(r.d)+'</span></span><span class="check">✓</span>';
+    item.addEventListener('click',function(){
+      const ja=item.classList.contains('marcada');
+      rolesEl.querySelectorAll('.opcao').forEach(o=>o.classList.remove('marcada'));
+      role=ja?'':r.v;if(!ja)item.classList.add('marcada');
+      atualizar();
+    });
+    rolesEl.appendChild(item);
+  });
+
+  const dia=$('dia'),hora=$('hora'),erro=$('erro'),nomeEl=$('r-nome');
+  function hojeISO(){const a=new Date(),pad=n=>String(n).padStart(2,'0');return a.getFullYear()+'-'+pad(a.getMonth()+1)+'-'+pad(a.getDate());}
+  dia.min=hojeISO();
+  function completo(){return respostas.every(r=>r!==null);}
+  function problemaAtual(){
+    if(!nomeEl.value.trim())return'Coloca teu nome pra eu saber quem respondeu 🙋';
+    if(!completo())return'Responde todas as perguntinhas do quiz 🧪 ('+respostas.filter(r=>r!==null).length+' de '+perguntas.length+')';
+    if(dia.value&&dia.value<hojeISO())return'Essa data já passou 📅 Escolhe hoje ou um dia depois ❤️';
+    if(dia.value&&!hora.value)return'Escolhe o horário desse dia ⏰';
+    if(hora.value&&!dia.value)return'Escolhe o dia desse horário 📅';
+    if(dia.value&&hora.value){
+      const q=new Date(dia.value+'T'+hora.value);
+      if(isNaN(q))return'Essa data não existe 🤔';
+      if(q<=new Date())return'Esse dia/horário já passou ⏰ Escolhe um horário depois de agora ❤️';
+    }
+    return'';
+  }
+  function atualizar(){
+    dia.min=hojeISO();
+    const pct=CA.compatibilidade(criador,respostas);
+    const respondidas=respostas.filter(r=>r!==null).length;
+    $('compatPct').textContent=pct+'%';
+    $('compatBar').style.width=pct+'%';
+    const cm=$('compatMsg');
+    if(!respondidas)cm.textContent='Responde a primeira pra barra acordar 👀';
+    else if(!completo())cm.textContent=respondidas+' de '+perguntas.length+' respondidas… tô gostando do rumo 😌';
+    else if(pct>=90)cm.textContent='Isso aqui tá perigoso de tão compatível ❤️';
+    else if(pct>=75)cm.textContent='Compatibilidade alta, hein? 👀';
+    else cm.textContent='Diferentes também se completam ✨';
+    const v=CA.veredito(pct,completo());
+    $('vereditoTitulo').textContent=v.titulo;
+    $('vereditoTexto').textContent=v.texto;
+    $('resumo-nome').textContent=nomeEl.value.trim()||'—';
+    $('resumo-compat').textContent=respondidas?pct+'%':'—';
+    $('resumo-role').textContent=role||'—';
+    let quando='—';
+    if(dia.value){quando=dia.value.split('-').reverse().join('/');if(hora.value)quando+=' às '+hora.value;}
+    $('resumo-quando').textContent=quando;
+    erro.textContent=problemaAtual()||'Tudo pronto! É só confirmar 👇';
+  }
+  nomeEl.addEventListener('input',atualizar);
+  dia.addEventListener('input',atualizar);
+  hora.addEventListener('input',atualizar);
+  atualizar();
+
+  $('zap').addEventListener('click',function(){
+    atualizar();
+    const problema=problemaAtual();
+    if(problema){erro.textContent=problema;erro.scrollIntoView({behavior:'smooth',block:'center'});return;}
+    const pct=CA.compatibilidade(criador,respostas);
+    const dataBR=dia.value?dia.value.split('-').reverse().join('/'):'';
+    const texto=CA.mensagemWhats(criador,nomeEl.value.trim(),pct,respostas,role,dataBR,hora.value);
+    window.open('https://wa.me/'+criador.whatsapp+'?text='+encodeURIComponent(texto),'_blank','noopener');
+  });
+}
+</script>
+</body>
+</html>
